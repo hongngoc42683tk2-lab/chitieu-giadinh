@@ -2,16 +2,16 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#a78bfa">
-<title>MY BUDGET</title>
+<title>Quản Lý Chi Tiêu Gia Đình</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 :root {
   --pastel-green:  #d8f3dc;
@@ -40,38 +40,41 @@ body {
   font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
   background: var(--bg-page);
   color: var(--text-dark);
-  line-height: 1.5;
+  line-height: 1.4;
   min-height: 100vh;
-  padding-bottom: 40px;
+  padding-bottom: 24px;
 }
 
+/* ===== HEADER ===== */
 .app-header {
   background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 50%, #d8f3dc 100%);
-  padding: 20px; margin-bottom: 20px;
-  box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100;
+  padding: 16px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 100;
 }
 .header-inner {
   max-width: 1280px; margin: 0 auto;
   display: flex; justify-content: space-between;
-  align-items: center; flex-wrap: wrap; gap: 14px;
+  align-items: center; flex-wrap: wrap; gap: 10px;
 }
-.brand { display: flex; align-items: center; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; }
 .brand-icon {
-  font-size: 30px; background: var(--white);
-  width: 52px; height: 52px;
+  font-size: 26px; background: var(--white);
+  width: 44px; height: 44px;
   display: grid; place-items: center;
-  border-radius: 14px; box-shadow: var(--shadow);
+  border-radius: 12px; box-shadow: var(--shadow);
 }
-.brand h1 { font-size: 19px; font-weight: 700; }
-.subtitle { font-size: 12px; color: var(--text-muted); }
+.brand h1 { font-size: 17px; font-weight: 700; }
+.subtitle { font-size: 11px; color: var(--text-muted); }
 .user-badge {
-  background: var(--white); padding: 8px 15px;
+  background: var(--white); padding: 6px 12px;
   border-radius: 999px; display: flex; align-items: center;
-  gap: 8px; font-size: 13px; font-weight: 600;
+  gap: 6px; font-size: 12px; font-weight: 600;
   box-shadow: var(--shadow);
 }
 .user-badge .dot {
-  width: 8px; height: 8px; background: var(--success);
+  width: 7px; height: 7px; background: var(--success);
   border-radius: 50%; animation: pulse 1.8s infinite;
 }
 @keyframes pulse {
@@ -79,49 +82,55 @@ body {
   50%     { opacity: 0.5; transform: scale(1.2); }
 }
 
+/* ===== TABS ===== */
 .tabs {
-  max-width: 1280px; margin: 0 auto 18px;
-  padding: 0 20px; display: flex; gap: 8px;
+  max-width: 1280px; margin: 0 auto 12px;
+  padding: 0 14px; display: flex; gap: 6px;
   overflow-x: auto; scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab-btn {
-  padding: 9px 17px; border: none; background: var(--white);
-  border-radius: 999px; font-size: 13px; font-weight: 600;
+  padding: 7px 14px; border: none; background: var(--white);
+  border-radius: 999px; font-size: 12px; font-weight: 600;
   color: var(--text-muted); cursor: pointer; white-space: nowrap;
   box-shadow: var(--shadow); transition: all 0.2s;
+  flex-shrink: 0;
 }
 .tab-btn:hover { color: var(--accent-dark); }
 .tab-btn.active {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-  color: var(--white); box-shadow: 0 6px 18px rgba(139, 92, 246, 0.3);
+  color: var(--white); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
 }
 
+/* ===== CONTAINER ===== */
 .container {
-  max-width: 1280px; margin: 0 auto; padding: 0 20px;
-  display: flex; flex-direction: column; gap: 20px;
+  max-width: 1280px; margin: 0 auto; padding: 0 14px;
+  display: flex; flex-direction: column; gap: 14px;
 }
 .tab-panel { display: none; }
 .tab-panel.active {
-  display: flex; flex-direction: column; gap: 20px;
-  animation: fadeIn 0.3s ease;
+  display: flex; flex-direction: column; gap: 14px;
+  animation: fadeIn 0.25s ease;
 }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ===== STATS — 3 cột × 2 hàng ===== */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 .stat-card {
-  padding: 17px; border-radius: var(--radius);
-  display: flex; align-items: center; gap: 12px;
-  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+  padding: 10px 8px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 4px; box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+  min-width: 0;
 }
-.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 .pastel-green  { background: var(--pastel-green);  }
 .pastel-pink   { background: var(--pastel-pink);   }
 .pastel-blue   { background: var(--pastel-blue);   }
@@ -129,48 +138,55 @@ body {
 .pastel-yellow { background: var(--pastel-yellow); }
 .pastel-peach  { background: var(--pastel-peach);  }
 
-.stat-icon { font-size: 26px; }
-.stat-info { display: flex; flex-direction: column; min-width: 0; }
-.stat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.stat-icon { font-size: 18px; line-height: 1; }
+.stat-info { display: flex; flex-direction: column; min-width: 0; width: 100%; }
+.stat-label {
+  font-size: 10px; color: var(--text-muted); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .stat-value {
-  font-size: 18px; font-weight: 700; color: var(--text-dark);
-  margin-top: 2px; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
+  font-size: 13px; font-weight: 700; color: var(--text-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-top: 1px;
 }
 
+/* ===== CARD ===== */
 .card {
   background: var(--white); border-radius: var(--radius);
-  padding: 20px; box-shadow: var(--shadow);
+  padding: 14px; box-shadow: var(--shadow);
 }
 .card-title {
-  font-size: 16px; font-weight: 700; margin-bottom: 14px;
-  color: var(--text-dark); display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; margin-bottom: 10px;
+  color: var(--text-dark); display: flex; align-items: center; gap: 6px;
 }
 
+/* ===== FORM — 3 cột mobile ===== */
 .form-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto;
-  gap: 10px; align-items: end;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 8px; align-items: end;
 }
-.field { display: flex; flex-direction: column; gap: 5px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .field label {
-  font-size: 11px; font-weight: 600; color: var(--text-muted);
-  text-transform: uppercase; letter-spacing: 0.3px;
+  font-size: 10px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 input, select, textarea {
-  padding: 9px 12px; border: 2px solid var(--border);
-  border-radius: 10px; font-size: 13px; font-family: inherit;
+  padding: 8px 9px; border: 2px solid var(--border);
+  border-radius: 9px; font-size: 12px; font-family: inherit;
   background: var(--white); color: var(--text-dark);
   transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
+  min-width: 0;
 }
 input:focus, select:focus, textarea:focus {
   outline: none; border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.15);
 }
-input[type="file"] { padding: 6px; font-size: 12px; }
+input[type="file"] { padding: 4px; font-size: 11px; }
 
 .btn-primary, .btn-secondary, .btn-ghost, .btn-icon {
-  padding: 9px 18px; border-radius: 10px; font-size: 13px;
+  padding: 8px 14px; border-radius: 9px; font-size: 12px;
   font-weight: 600; cursor: pointer; border: none;
   transition: transform 0.15s, box-shadow 0.15s;
   white-space: nowrap; font-family: inherit;
@@ -179,42 +195,48 @@ input[type="file"] { padding: 6px; font-size: 12px; }
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
   color: var(--white);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35); }
 .btn-secondary { background: var(--pastel-blue); color: #1e40af; }
 .btn-secondary:hover { background: #bfdbfe; }
 .btn-ghost { background: var(--bg-page); color: var(--text-muted); }
 .btn-ghost:hover { background: var(--border); }
 .btn-icon {
-  padding: 6px 10px; font-size: 12px; background: var(--bg-page);
+  padding: 5px 8px; font-size: 11px; background: var(--bg-page);
   color: var(--text-muted);
 }
 .btn-icon:hover { background: var(--border); }
 
+#transactionForm .btn-primary {
+  grid-column: 1 / -1;
+  padding: 9px;
+  font-size: 13px;
+}
+
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
 }
-.chart-wrap { position: relative; height: 270px; }
+.chart-wrap { position: relative; height: 220px; }
 
 .list-header {
   display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
 }
 .list-header .card-title { margin-bottom: 0; }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.filters select { padding: 7px 11px; font-size: 12px; width: auto; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters select { padding: 6px 9px; font-size: 11px; width: auto; }
 
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
 thead th {
-  text-align: left; padding: 10px 12px; background: var(--bg-page);
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+  text-align: left; padding: 8px 9px; background: var(--bg-page);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.3px;
   color: var(--text-muted); font-weight: 600; white-space: nowrap;
 }
-thead th:first-child { border-radius: 10px 0 0 10px; }
-thead th:last-child  { border-radius: 0 10px 10px 0; }
-tbody td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+thead th:first-child { border-radius: 8px 0 0 8px; }
+thead th:last-child  { border-radius: 0 8px 8px 0; }
+tbody td { padding: 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover { background: #fafbff; }
 
@@ -223,56 +245,58 @@ tbody tr:hover { background: #fafbff; }
 .type-expense { color: #e11d48; font-weight: 700; }
 
 .tag {
-  display: inline-block; padding: 3px 9px; border-radius: 999px;
-  font-size: 11px; font-weight: 600;
+  display: inline-block; padding: 2px 7px; border-radius: 999px;
+  font-size: 10px; font-weight: 600;
   background: var(--pastel-purple); color: #6d28d9;
+  white-space: nowrap;
 }
 .tag.member { background: var(--pastel-yellow); color: #b45309; }
 .tag.cat    { background: var(--pastel-mint);   color: #047857; }
 .tag.fixed  { background: #e0e7ff; color: #3730a3; }
 .tag.var    { background: #fce7f3; color: #9d174d; }
 .tag.health { background: #dbeafe; color: #1e40af; }
-.tag.auto   { background: #dcfce7; color: #166534; font-size: 10px; }
+.tag.auto   { background: #dcfce7; color: #166534; font-size: 9px; }
 
 .btn-delete {
   background: var(--pastel-pink); color: var(--danger);
-  border: none; padding: 6px 9px; border-radius: 8px;
-  font-size: 12px; cursor: pointer; transition: background 0.2s;
+  border: none; padding: 5px 7px; border-radius: 7px;
+  font-size: 11px; cursor: pointer; transition: background 0.2s;
 }
 .btn-delete:hover { background: #fecdd3; }
 
 .thumb {
-  width: 38px; height: 38px; object-fit: cover;
-  border-radius: 8px; cursor: pointer;
+  width: 32px; height: 32px; object-fit: cover;
+  border-radius: 7px; cursor: pointer;
   border: 2px solid var(--border); transition: transform 0.2s;
 }
 .thumb:hover { transform: scale(1.1); border-color: var(--accent); }
 
-.empty { text-align: center; padding: 32px 20px; color: var(--text-muted); font-size: 13px; }
+.empty { text-align: center; padding: 24px 16px; color: var(--text-muted); font-size: 12px; }
 
 .budget-item, .goal-item, .health-item, .cat-item, .member-item {
-  padding: 14px; border-radius: 12px;
-  background: var(--bg-page); margin-bottom: 12px;
+  padding: 11px; border-radius: 10px;
+  background: var(--bg-page); margin-bottom: 10px;
 }
 .goal-item { border-left: 4px solid var(--accent); }
-.cat-item, .member-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.cat-left { display: flex; align-items: center; gap: 10px; }
+.cat-item, .member-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cat-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cat-icon-big {
-  width: 40px; height: 40px; border-radius: 10px;
-  display: grid; place-items: center; font-size: 20px;
+  width: 34px; height: 34px; border-radius: 9px;
+  display: grid; place-items: center; font-size: 17px;
   background: var(--white); box-shadow: var(--shadow);
+  flex-shrink: 0;
 }
 
 .budget-top, .goal-top, .health-top {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 8px; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 6px; flex-wrap: wrap; gap: 6px;
 }
-.budget-name, .goal-name { font-weight: 600; font-size: 14px; }
-.budget-amounts { font-size: 12px; color: var(--text-muted); }
+.budget-name, .goal-name { font-weight: 600; font-size: 13px; }
+.budget-amounts { font-size: 11px; color: var(--text-muted); }
 .budget-amounts b { color: var(--text-dark); }
 
 .progress-bar {
-  height: 10px; background: #e5e7eb;
+  height: 8px; background: #e5e7eb;
   border-radius: 999px; overflow: hidden;
 }
 .progress-fill {
@@ -283,31 +307,31 @@ tbody tr:hover { background: #fafbff; }
 .progress-fill.warn { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
 .progress-fill.danger { background: linear-gradient(90deg, #fb7185, #e11d48); }
 
-.budget-status { margin-top: 7px; font-size: 12px; font-weight: 600; }
+.budget-status { margin-top: 5px; font-size: 11px; font-weight: 600; }
 .budget-status.ok { color: #059669; }
 .budget-status.warn { color: #d97706; }
 .budget-status.danger { color: #e11d48; }
 
-.goal-deadline { font-size: 12px; color: var(--text-muted); }
-.goal-amounts { font-size: 13px; margin-bottom: 8px; color: var(--text-muted); }
+.goal-deadline { font-size: 11px; color: var(--text-muted); }
+.goal-amounts { font-size: 12px; margin-bottom: 6px; color: var(--text-muted); }
 .goal-amounts b { color: var(--accent-dark); }
 
 .health-item { border-left: 4px solid #60a5fa; }
-.health-meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
+.health-meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
 .health-desc {
-  font-size: 13px; color: var(--text-muted);
-  background: var(--white); padding: 10px; border-radius: 8px; margin-top: 8px;
+  font-size: 12px; color: var(--text-muted);
+  background: var(--white); padding: 8px; border-radius: 7px; margin-top: 6px;
 }
-.health-photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.health-photos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .health-photos img {
-  width: 66px; height: 66px; object-fit: cover;
-  border-radius: 8px; cursor: pointer; border: 2px solid var(--border);
+  width: 52px; height: 52px; object-fit: cover;
+  border-radius: 7px; cursor: pointer; border: 2px solid var(--border);
   transition: transform 0.2s;
 }
-.health-photos img:hover { transform: scale(1.08); border-color: var(--accent); }
+.health-photos img:hover { transform: scale(1.06); border-color: var(--accent); }
 .health-cost {
-  display: inline-block; padding: 3px 10px; border-radius: 999px;
-  font-size: 12px; font-weight: 700;
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700;
   background: #fee2e2; color: #b91c1c;
 }
 
@@ -315,28 +339,28 @@ tbody tr:hover { background: #fafbff; }
   position: fixed; inset: 0; background: rgba(45, 55, 72, 0.5);
   backdrop-filter: blur(4px); display: none;
   align-items: center; justify-content: center;
-  z-index: 1000; padding: 20px;
+  z-index: 1000; padding: 14px;
 }
 .modal-overlay.show { display: flex; animation: fadeIn 0.2s; }
 .modal {
   background: var(--white); border-radius: var(--radius);
-  padding: 22px; max-width: 520px; width: 100%;
+  padding: 18px; max-width: 460px; width: 100%;
   box-shadow: 0 20px 60px rgba(0,0,0,0.25);
   max-height: 90vh; overflow-y: auto;
 }
-.modal h3 { font-size: 17px; margin-bottom: 14px; color: var(--text-dark); }
-.modal .field { margin-bottom: 12px; }
+.modal h3 { font-size: 15px; margin-bottom: 12px; color: var(--text-dark); }
+.modal .field { margin-bottom: 10px; }
 .modal-actions {
-  display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;
+  display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px;
 }
 .modal-grid-2 {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
 }
 
 .image-viewer {
   position: fixed; inset: 0; background: rgba(0,0,0,0.85);
   display: none; align-items: center; justify-content: center;
-  z-index: 3000; padding: 20px; cursor: pointer;
+  z-index: 3000; padding: 14px; cursor: pointer;
 }
 .image-viewer.show { display: flex; }
 .image-viewer img {
@@ -345,15 +369,16 @@ tbody tr:hover { background: #fafbff; }
 }
 
 .toast {
-  position: fixed; bottom: 24px; left: 50%;
+  position: fixed; bottom: 18px; left: 50%;
   transform: translateX(-50%) translateY(100px);
   background: var(--text-dark); color: var(--white);
-  padding: 12px 24px; border-radius: 999px;
-  font-size: 13px; font-weight: 600;
+  padding: 10px 18px; border-radius: 999px;
+  font-size: 12px; font-weight: 600;
   box-shadow: 0 10px 30px rgba(0,0,0,0.25);
   z-index: 2000;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   pointer-events: none;
+  max-width: 90vw; text-align: center;
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 .toast.success { background: #059669; }
@@ -362,41 +387,62 @@ tbody tr:hover { background: #fafbff; }
 
 .settings-row {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 12px 0; border-bottom: 1px solid var(--border);
-  gap: 12px; flex-wrap: wrap;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  gap: 10px; flex-wrap: wrap;
 }
 .settings-row:last-child { border-bottom: none; }
-.settings-label { font-size: 14px; font-weight: 500; }
-.settings-desc { font-size: 12px; color: var(--text-muted); }
+.settings-label { font-size: 13px; font-weight: 500; }
+.settings-desc { font-size: 11px; color: var(--text-muted); }
 
-.photo-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.photo-preview { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 .photo-preview img {
-  width: 60px; height: 60px; object-fit: cover;
-  border-radius: 8px; border: 2px solid var(--border);
+  width: 48px; height: 48px; object-fit: cover;
+  border-radius: 7px; border: 2px solid var(--border);
 }
 .photo-preview .rm { position: relative; }
 .photo-preview .rm button {
-  position: absolute; top: -6px; right: -6px;
+  position: absolute; top: -5px; right: -5px;
   background: #e11d48; color: #fff; border: none;
-  width: 20px; height: 20px; border-radius: 50%;
-  font-size: 11px; cursor: pointer; line-height: 1;
+  width: 18px; height: 18px; border-radius: 50%;
+  font-size: 10px; cursor: pointer; line-height: 1;
 }
 
-@media (max-width: 860px) {
-  .form-grid { grid-template-columns: 1fr 1fr; }
-  .form-grid .btn-primary { grid-column: 1 / -1; }
+/* ===== DESKTOP ===== */
+@media (min-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(6, 1fr); }
+  .stat-card { flex-direction: row; align-items: center; padding: 16px; gap: 10px; }
+  .stat-icon { font-size: 24px; }
+  .stat-value { font-size: 16px; }
+  .form-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto; }
+  #transactionForm .btn-primary { grid-column: auto; }
 }
+
+/* ===== MOBILE ===== */
 @media (max-width: 560px) {
-  .form-grid { grid-template-columns: 1fr; }
+  .app-header { padding: 12px 14px; }
   .brand h1 { font-size: 15px; }
   .subtitle { display: none; }
-  .brand-icon { width: 42px; height: 42px; font-size: 22px; }
-  .stat-value { font-size: 16px; }
-  .chart-wrap { height: 230px; }
-  .card { padding: 15px; }
-  .container { padding: 0 14px; }
-  .tabs { padding: 0 14px; }
+  .brand-icon { width: 38px; height: 38px; font-size: 22px; }
+  .user-badge { padding: 5px 10px; font-size: 11px; }
+  .tabs { padding: 0 12px; gap: 5px; }
+  .tab-btn { padding: 6px 12px; font-size: 11px; }
+  .container { padding: 0 12px; gap: 12px; }
+  .card { padding: 12px; }
+  .card-title { font-size: 13px; margin-bottom: 8px; }
+  .chart-wrap { height: 200px; }
+  .stats-grid { gap: 6px; }
+  .stat-card { padding: 8px 7px; }
+  .stat-label { font-size: 9.5px; }
+  .stat-value { font-size: 12px; }
+  .form-grid { gap: 6px; }
+  input, select, textarea { padding: 7px 8px; font-size: 11.5px; }
+  .field label { font-size: 9.5px; }
+  .modal { padding: 14px; }
   .modal-grid-2 { grid-template-columns: 1fr; }
+  .list-header { margin-bottom: 8px; }
+  .filters select { font-size: 10.5px; padding: 5px 8px; }
+  table { font-size: 11px; }
+  thead th, tbody td { padding: 7px 6px; }
 }
 </style>
 </head>
@@ -458,7 +504,7 @@ tbody tr:hover { background: #fafbff; }
       <div class="stat-card pastel-yellow">
         <div class="stat-icon">💰</div>
         <div class="stat-info">
-          <span class="stat-label">Tiết kiệm tháng</span>
+          <span class="stat-label">Tiết kiệm</span>
           <span class="stat-value" id="savings">0 đ</span>
         </div>
       </div>
@@ -483,17 +529,17 @@ tbody tr:hover { background: #fafbff; }
       <form id="transactionForm" class="form-grid">
         <div class="field">
           <label>Mô tả</label>
-          <input type="text" id="desc" placeholder="VD: Ăn trưa cả nhà" required>
+          <input type="text" id="desc" placeholder="VD: Ăn trưa" required>
         </div>
         <div class="field">
-          <label>Số tiền (đ)</label>
+          <label>Số tiền</label>
           <input type="number" id="amount" placeholder="0" min="0" step="1000" required>
         </div>
         <div class="field">
           <label>Loại</label>
           <select id="type">
-            <option value="expense">Chi tiêu</option>
-            <option value="income">Thu nhập</option>
+            <option value="expense">Chi</option>
+            <option value="income">Thu</option>
           </select>
         </div>
         <div class="field">
@@ -505,17 +551,17 @@ tbody tr:hover { background: #fafbff; }
           <select id="member"></select>
         </div>
         <div class="field" id="expenseKindField">
-          <label>Phân loại chi</label>
+          <label>Phân loại</label>
           <select id="expenseKind">
             <option value="variable">🔀 Biến động</option>
             <option value="fixed">📌 Cố định</option>
           </select>
         </div>
-        <button type="submit" class="btn-primary">Thêm</button>
+        <button type="submit" class="btn-primary">➕ Thêm giao dịch</button>
       </form>
-      <div style="margin-top:12px;">
-        <label style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;">Ảnh hóa đơn (tùy chọn)</label>
-        <input type="file" id="txImage" accept="image/*" style="margin-top:5px;">
+      <div style="margin-top:8px;">
+        <label style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;">Ảnh hóa đơn (tùy chọn)</label>
+        <input type="file" id="txImage" accept="image/*" style="margin-top:4px;">
         <div class="photo-preview" id="txImagePreview"></div>
       </div>
     </section>
@@ -550,7 +596,7 @@ tbody tr:hover { background: #fafbff; }
         <h2 class="card-title">💰 Ngân sách theo danh mục</h2>
         <button class="btn-primary" onclick="openBudgetModal()">+ Thêm ngân sách</button>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">
         Đặt giới hạn chi tiêu hàng tháng cho từng danh mục. App sẽ cảnh báo khi vượt 80% hoặc 100%.
       </p>
       <div id="budgetList"></div>
@@ -564,7 +610,7 @@ tbody tr:hover { background: #fafbff; }
         <h2 class="card-title">🎯 Mục tiêu tiết kiệm</h2>
         <button class="btn-primary" onclick="openGoalModal()">+ Thêm mục tiêu</button>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">
         Theo dõi tiến độ tiết kiệm cho các mục tiêu lớn: mua nhà, du lịch, quỹ học vấn...
       </p>
       <div id="goalList"></div>
@@ -578,10 +624,10 @@ tbody tr:hover { background: #fafbff; }
         <h2 class="card-title">🩺 Nhật ký y tế gia đình</h2>
         <button class="btn-primary" onclick="openHealthModal()">+ Thêm bản ghi</button>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
-        Ghi lại lịch khám bệnh, tiêm chủng, xét nghiệm, đơn thuốc... kèm chi phí (tự động tính vào Chi tiêu) và ảnh chụp hồ sơ.
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">
+        Ghi lại lịch khám bệnh, tiêm chủng, xét nghiệm... kèm chi phí (tự động tính vào Chi tiêu) và ảnh chụp hồ sơ.
       </p>
-      <div class="filters" style="margin-bottom:14px;">
+      <div class="filters" style="margin-bottom:10px;">
         <select id="healthFilterMember"><option value="">Tất cả thành viên</option></select>
         <select id="healthFilterType">
           <option value="">Tất cả loại</option>
@@ -603,12 +649,12 @@ tbody tr:hover { background: #fafbff; }
     <section class="card">
       <div class="list-header">
         <h2 class="card-title">📋 Lịch sử giao dịch</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-secondary" onclick="exportCSV()">📤 Xuất CSV</button>
-          <button class="btn-secondary" onclick="exportPDF()">📄 Xuất PDF</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="exportCSV()">📤 CSV</button>
+          <button class="btn-secondary" onclick="exportPDF()">📄 PDF</button>
         </div>
       </div>
-      <div class="filters" style="margin-bottom:14px;">
+      <div class="filters" style="margin-bottom:10px;">
         <select id="filterMonth"><option value="">Tất cả tháng</option></select>
         <select id="filterMember"><option value="">Tất cả thành viên</option></select>
         <select id="filterType">
@@ -651,7 +697,7 @@ tbody tr:hover { background: #fafbff; }
         <h2 class="card-title">🏷️ Quản lý danh mục</h2>
         <button class="btn-primary" onclick="openCategoryModal()">+ Thêm danh mục</button>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">
         Thêm, sửa hoặc xóa danh mục chi tiêu. Danh mục sẽ xuất hiện trong form thêm giao dịch, bộ lọc và ngân sách.
       </p>
       <div id="categoryList"></div>
@@ -665,8 +711,8 @@ tbody tr:hover { background: #fafbff; }
         <h2 class="card-title">👨‍👩‍👧 Quản lý thành viên</h2>
         <button class="btn-primary" onclick="openMemberModal()">+ Thêm thành viên</button>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
-        Tùy chỉnh tên và biểu tượng từng thành viên (ví dụ đổi "Bố" thành "Anh Tuấn"). Danh sách này áp dụng cho toàn bộ giao dịch, y tế và bộ lọc.
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">
+        Tùy chỉnh tên và biểu tượng từng thành viên. Danh sách này áp dụng cho toàn bộ giao dịch, y tế và bộ lọc.
       </p>
       <div id="memberList"></div>
     </section>
@@ -680,7 +726,7 @@ tbody tr:hover { background: #fafbff; }
       <div class="settings-row">
         <div>
           <div class="settings-label">📤 Sao lưu dữ liệu</div>
-          <div class="settings-desc">Tải toàn bộ giao dịch, danh mục, thành viên, y tế (gồm ảnh) về máy (JSON)</div>
+          <div class="settings-desc">Tải toàn bộ dữ liệu (gồm ảnh) về máy (JSON)</div>
         </div>
         <button class="btn-secondary" onclick="backupData()">Tải về</button>
       </div>
@@ -857,7 +903,7 @@ tbody tr:hover { background: #fafbff; }
     </div>
     <div class="field">
       <label>Tiêu đề / Nơi khám</label>
-      <input type="text" id="healthTitle" placeholder="VD: Khám tổng quát tại BV Vinmec">
+      <input type="text" id="healthTitle" placeholder="VD: Khám tổng quát">
     </div>
     <div class="modal-grid-2">
       <div class="field">
@@ -870,11 +916,11 @@ tbody tr:hover { background: #fafbff; }
       </div>
     </div>
     <div class="field">
-      <label>Ghi chú (kết quả, đơn thuốc, lời dặn...)</label>
-      <textarea id="healthNote" rows="3" placeholder="Ghi chú chi tiết..."></textarea>
+      <label>Ghi chú</label>
+      <textarea id="healthNote" rows="2" placeholder="Kết quả, đơn thuốc, lời dặn..."></textarea>
     </div>
     <div class="field">
-      <label>Ảnh đính kèm (đơn thuốc, kết quả xét nghiệm...)</label>
+      <label>Ảnh đính kèm</label>
       <input type="file" id="healthImages" accept="image/*" multiple>
       <div class="photo-preview" id="healthImagePreview"></div>
     </div>
@@ -885,7 +931,6 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
-<!-- ===== IMAGE VIEWER ===== -->
 <div class="image-viewer" id="imageViewer" onclick="closeImageViewer()">
   <img id="imageViewerImg" src="" alt="preview">
 </div>
@@ -893,7 +938,7 @@ tbody tr:hover { background: #fafbff; }
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY  = 'family_expenses_v5';
+const STORAGE_KEY  = 'family_expenses_v6';
 const BUDGET_KEY   = 'family_budgets_v1';
 const GOAL_KEY     = 'family_goals_v1';
 const HEALTH_KEY   = 'family_health_v2';
@@ -937,7 +982,7 @@ let pieChart = null, lineChart = null, kindChart = null;
 const formatVND = n => n.toLocaleString('vi-VN') + ' đ';
 const formatShort = n => {
   if (n >= 1e9) return (n / 1e9).toFixed(1) + ' tỷ';
-  if (n >= 1e6) return (n / 1e6).toFixed(1) + ' triệu';
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + ' tr';
   if (n >= 1e3) return (n / 1e3).toFixed(0) + 'K';
   return n.toLocaleString('vi-VN');
 };
@@ -962,7 +1007,7 @@ const toast = (msg, type = '') => {
   el.textContent = msg;
   el.className = 'toast show ' + type;
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.className = 'toast', 2500);
+  el._t = setTimeout(() => el.className = 'toast', 2200);
 };
 
 const PASTEL_COLORS = [
@@ -970,7 +1015,6 @@ const PASTEL_COLORS = [
   '#fb7185','#c084fc','#38bdf8','#facc15','#4ade80'
 ];
 
-/* ===== HELPERS cho danh mục/thành viên ===== */
 function getCategoryIcon(name) {
   const c = categories.find(x => x.name === name);
   return c ? c.icon : '📌';
@@ -984,7 +1028,6 @@ function memberDisplay(name) {
   return `${getMemberIcon(name)} ${escapeHtml(name)}`;
 }
 
-/* ===== IMAGE COMPRESSION ===== */
 function compressImage(file, maxSize = 800) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -1017,7 +1060,6 @@ function closeImageViewer() {
   document.getElementById('imageViewer').classList.remove('show');
 }
 
-/* ===== TABS ===== */
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1028,7 +1070,6 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-/* ===== RENDER ===== */
 function render() {
   renderStats();
   renderTable();
@@ -1107,9 +1148,8 @@ function renderTable() {
         : '<span class="tag var">🔀 Biến động</span>';
     const imgHtml = t.image
       ? `<img class="thumb" src="${t.image}" onclick="openImageViewer('${t.image}')">`
-      : '<span style="color:var(--text-muted);font-size:12px;">—</span>';
-    const autoTag = t.source === 'health'
-      ? ' <span class="tag auto">🩺 Y tế</span>' : '';
+      : '<span style="color:var(--text-muted);font-size:11px;">—</span>';
+    const autoTag = t.source === 'health' ? ' <span class="tag auto">🩺</span>' : '';
     return `
       <tr>
         <td>${new Date(t.date).toLocaleDateString('vi-VN')}</td>
@@ -1146,7 +1186,7 @@ function renderPieChart() {
 
   const ctx = document.getElementById('pieChart').getContext('2d');
   if (pieChart) pieChart.destroy();
-  if (labels.length === 0) { ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); return; }
+  if (labels.length === 0) return;
 
   pieChart = new Chart(ctx, {
     type: 'doughnut',
@@ -1155,7 +1195,7 @@ function renderPieChart() {
       datasets: [{
         data: values,
         backgroundColor: colors,
-        borderWidth: 3, borderColor: '#fff', hoverOffset: 8
+        borderWidth: 2, borderColor: '#fff', hoverOffset: 6
       }]
     },
     options: {
@@ -1164,8 +1204,8 @@ function renderPieChart() {
         legend: {
           position: 'right',
           labels: {
-            boxWidth: 11, boxHeight: 11, padding: 12,
-            font: { size: 11, family: 'Inter, sans-serif' },
+            boxWidth: 9, boxHeight: 9, padding: 8,
+            font: { size: 10, family: 'Inter, sans-serif' },
             color: '#4a5568'
           }
         },
@@ -1192,7 +1232,7 @@ function renderLineChart() {
 
   const ctx = document.getElementById('lineChart').getContext('2d');
   if (lineChart) lineChart.destroy();
-  if (labels.length === 0) { ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); return; }
+  if (labels.length === 0) return;
 
   lineChart = new Chart(ctx, {
     type: 'line',
@@ -1200,24 +1240,24 @@ function renderLineChart() {
       labels,
       datasets: [
         {
-          label: 'Thu nhập',
+          label: 'Thu',
           data: sorted.map(m => byMonth[m].income),
           borderColor: '#34d399',
           backgroundColor: 'rgba(52, 211, 153, 0.12)',
           tension: 0.4, fill: true,
           pointBackgroundColor: '#34d399',
           pointBorderColor: '#fff', pointBorderWidth: 2,
-          pointRadius: 5, pointHoverRadius: 7
+          pointRadius: 4, pointHoverRadius: 6
         },
         {
-          label: 'Chi tiêu',
+          label: 'Chi',
           data: sorted.map(m => byMonth[m].expense),
           borderColor: '#fb7185',
           backgroundColor: 'rgba(251, 113, 133, 0.12)',
           tension: 0.4, fill: true,
           pointBackgroundColor: '#fb7185',
           pointBorderColor: '#fff', pointBorderWidth: 2,
-          pointRadius: 5, pointHoverRadius: 7
+          pointRadius: 4, pointHoverRadius: 6
         }
       ]
     },
@@ -1226,17 +1266,17 @@ function renderLineChart() {
       plugins: {
         legend: {
           position: 'top',
-          labels: { boxWidth: 11, padding: 12, font: { size: 11 } }
+          labels: { boxWidth: 9, padding: 8, font: { size: 10 } }
         },
         tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatVND(c.parsed.y)}` } }
       },
       scales: {
         y: {
           beginAtZero: true,
-          ticks: { callback: v => formatShort(v), font: { size: 10 } },
+          ticks: { callback: v => formatShort(v), font: { size: 9 } },
           grid: { color: '#f0f0f5' }
         },
-        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+        x: { grid: { display: false }, ticks: { font: { size: 9 } } }
       }
     }
   });
@@ -1250,10 +1290,7 @@ function renderKindChart() {
 
   const ctx = document.getElementById('kindChart').getContext('2d');
   if (kindChart) kindChart.destroy();
-  if (fixed === 0 && variable === 0) {
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    return;
-  }
+  if (fixed === 0 && variable === 0) return;
 
   kindChart = new Chart(ctx, {
     type: 'bar',
@@ -1262,7 +1299,7 @@ function renderKindChart() {
       datasets: [{
         data: [fixed, variable],
         backgroundColor: ['#a78bfa', '#f472b6'],
-        borderRadius: 10, barThickness: 70
+        borderRadius: 8, barThickness: 56
       }]
     },
     options: {
@@ -1274,16 +1311,15 @@ function renderKindChart() {
       scales: {
         y: {
           beginAtZero: true,
-          ticks: { callback: v => formatShort(v), font: { size: 10 } },
+          ticks: { callback: v => formatShort(v), font: { size: 9 } },
           grid: { color: '#f0f0f5' }
         },
-        x: { grid: { display: false }, ticks: { font: { size: 12, weight: 'bold' } } }
+        x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } }
       }
     }
   });
 }
 
-/* ===== BUDGETS ===== */
 function renderBudgets() {
   const container = document.getElementById('budgetList');
   const month = nowMonth();
@@ -1312,7 +1348,7 @@ function renderBudgets() {
           <div class="budget-name">${getCategoryIcon(b.category)} ${b.category}</div>
           <div class="budget-amounts">
             <b>${formatVND(spent)}</b> / ${formatVND(b.limit)}
-            <button class="btn-delete" style="margin-left:8px;" onclick="removeBudget('${b.id}')">🗑️</button>
+            <button class="btn-delete" style="margin-left:6px;" onclick="removeBudget('${b.id}')">🗑️</button>
           </div>
         </div>
         <div class="progress-bar">
@@ -1392,7 +1428,6 @@ function removeBudget(id) {
   toast('Đã xóa ngân sách');
 }
 
-/* ===== GOALS ===== */
 function renderGoals() {
   const container = document.getElementById('goalList');
   if (goals.length === 0) {
@@ -1418,19 +1453,19 @@ function renderGoals() {
             <div class="goal-name">${done ? '✅ ' : '🎯 '}${escapeHtml(g.name)}</div>
             ${g.deadline ? `<div class="goal-deadline">📅 ${new Date(g.deadline).toLocaleDateString('vi-VN')} (${daysLeft})</div>` : ''}
           </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="openGoalUpdate('${g.id}')">💰 Cập nhật</button>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-secondary" style="padding:5px 9px;font-size:11px;" onclick="openGoalUpdate('${g.id}')">💰</button>
             <button class="btn-delete" onclick="removeGoal('${g.id}')">🗑️</button>
           </div>
         </div>
         <div class="goal-amounts">
           Đã có: <b>${formatVND(g.saved)}</b> / ${formatVND(g.target)}
-          ${!done ? ` — còn thiếu <b>${formatVND(remain)}</b>` : ' — 🎉 Hoàn thành!'}
+          ${!done ? ` — thiếu <b>${formatVND(remain)}</b>` : ' — 🎉 Hoàn thành!'}
         </div>
         <div class="progress-bar">
           <div class="progress-fill" style="width:${pct}%;${done ? 'background:linear-gradient(90deg,#34d399,#10b981);' : ''}"></div>
         </div>
-        <div class="budget-status ok" style="margin-top:6px;">Tiến độ: ${pct.toFixed(1)}%</div>
+        <div class="budget-status ok" style="margin-top:4px;">Tiến độ: ${pct.toFixed(1)}%</div>
       </div>
     `;
   }).join('');
@@ -1482,7 +1517,6 @@ function removeGoal(id) {
   toast('Đã xóa mục tiêu');
 }
 
-/* ===== CATEGORIES ===== */
 function renderCategories() {
   const container = document.getElementById('categoryList');
   if (categories.length === 0) {
@@ -1495,12 +1529,12 @@ function renderCategories() {
       <div class="cat-left">
         <div class="cat-icon-big">${c.icon}</div>
         <div>
-          <div style="font-weight:600;font-size:14px;">${escapeHtml(c.name)}</div>
-          <div style="font-size:11px;color:var(--text-muted);">${typeLabel(c.type)}</div>
+          <div style="font-weight:600;font-size:13px;">${escapeHtml(c.name)}</div>
+          <div style="font-size:10px;color:var(--text-muted);">${typeLabel(c.type)}</div>
         </div>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button class="btn-icon" onclick="openCategoryEdit('${c.id}')">✏️ Sửa</button>
+      <div style="display:flex;gap:5px;">
+        <button class="btn-icon" onclick="openCategoryEdit('${c.id}')">✏️</button>
         <button class="btn-delete" onclick="removeCategory('${c.id}')">🗑️</button>
       </div>
     </div>
@@ -1587,7 +1621,6 @@ function removeCategory(id) {
   toast('Đã xóa danh mục');
 }
 
-/* ===== MEMBERS ===== */
 function renderMembers() {
   const container = document.getElementById('memberList');
   if (members.length === 0) {
@@ -1602,12 +1635,12 @@ function renderMembers() {
         <div class="cat-left">
           <div class="cat-icon-big">${m.icon}</div>
           <div>
-            <div style="font-weight:600;font-size:14px;">${escapeHtml(m.name)}</div>
-            <div style="font-size:11px;color:var(--text-muted);">${count} giao dịch · ${healthCount} bản ghi y tế</div>
+            <div style="font-weight:600;font-size:13px;">${escapeHtml(m.name)}</div>
+            <div style="font-size:10px;color:var(--text-muted);">${count} giao dịch · ${healthCount} y tế</div>
           </div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn-icon" onclick="openMemberEdit('${m.id}')">✏️ Sửa</button>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-icon" onclick="openMemberEdit('${m.id}')">✏️</button>
           <button class="btn-delete" onclick="removeMember('${m.id}')">🗑️</button>
         </div>
       </div>
@@ -1679,7 +1712,7 @@ function removeMember(id) {
   if (!m) return;
   const used = transactions.some(t => t.member === m.name) || healthLogs.some(h => h.member === m.name);
   if (used) {
-    if (!confirm(`Thành viên "${m.name}" đang có giao dịch/y tế. Vẫn xóa? (Dữ liệu cũ vẫn giữ tên)`)) return;
+    if (!confirm(`Thành viên "${m.name}" đang có giao dịch/y tế. Vẫn xóa?`)) return;
   } else {
     if (!confirm('Xóa thành viên này?')) return;
   }
@@ -1688,7 +1721,6 @@ function removeMember(id) {
   toast('Đã xóa thành viên');
 }
 
-/* ===== HEALTH LOGS ===== */
 let pendingHealthImages = [];
 
 function renderHealth() {
@@ -1713,8 +1745,8 @@ function renderHealth() {
           <div class="goal-name">${escapeHtml(h.title)}</div>
           <div class="goal-deadline">📅 ${new Date(h.date).toLocaleDateString('vi-VN')}</div>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn-icon" onclick="openHealthEdit('${h.id}')">✏️ Sửa</button>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-icon" onclick="openHealthEdit('${h.id}')">✏️</button>
           <button class="btn-delete" onclick="removeHealth('${h.id}')">🗑️</button>
         </div>
       </div>
@@ -1789,7 +1821,6 @@ function removePendingHealthImage(idx) {
   renderHealthImagePreview();
 }
 
-/* ===== HEALTH ↔ TRANSACTION SYNC ===== */
 function findHealthTx(healthId) {
   return transactions.find(t => t.source === 'health' && t.healthId === healthId);
 }
@@ -1848,7 +1879,7 @@ function saveHealth() {
   save(); render(); closeModal('healthModal');
 
   if (cost > 0) {
-    toast(id ? 'Đã cập nhật bản ghi & đồng bộ chi tiêu' : `Đã lưu y tế, đã thêm ${formatVND(cost)} vào chi tiêu`, 'success');
+    toast(id ? 'Đã cập nhật & đồng bộ chi tiêu' : `Đã lưu y tế & thêm ${formatVND(cost)} vào chi tiêu`, 'success');
   } else {
     toast(id ? 'Đã cập nhật bản ghi' : 'Đã lưu bản ghi y tế', 'success');
   }
@@ -1865,7 +1896,6 @@ function removeHealth(id) {
 document.getElementById('healthFilterMember').addEventListener('change', renderHealth);
 document.getElementById('healthFilterType').addEventListener('change', renderHealth);
 
-/* ===== TRANSACTION IMAGE PREVIEW ===== */
 let pendingTxImage = null;
 
 document.getElementById('txImage').addEventListener('change', async e => {
@@ -1886,7 +1916,6 @@ function clearTxImage() {
   document.getElementById('txImagePreview').innerHTML = '';
 }
 
-/* ===== TRANSACTION FORM ===== */
 document.getElementById('type').addEventListener('change', () => {
   toggleExpenseKindField();
   populateCategorySelects();
@@ -1942,7 +1971,7 @@ function removeTransaction(id) {
   if (!confirm('Xóa giao dịch này?')) return;
   const tx = transactions.find(t => t.id === id);
   if (tx && tx.source === 'health') {
-    if (!confirm('Giao dịch này sinh ra từ nhật ký y tế. Xóa sẽ xóa luôn bản ghi y tế. Tiếp tục?')) return;
+    if (!confirm('Giao dịch này sinh từ nhật ký y tế. Xóa sẽ xóa luôn bản ghi y tế. Tiếp tục?')) return;
     healthLogs = healthLogs.filter(h => h.id !== tx.healthId);
   }
   transactions = transactions.filter(t => t.id !== id);
@@ -1954,7 +1983,6 @@ function removeTransaction(id) {
   document.getElementById(id).addEventListener('change', renderTable);
 });
 
-/* ===== MODAL HELPERS ===== */
 function closeModal(id) {
   document.getElementById(id).classList.remove('show');
 }
@@ -1965,7 +1993,6 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
   });
 });
 
-/* ===== EXPORT CSV ===== */
 function exportCSV() {
   if (transactions.length === 0) { toast('Chưa có dữ liệu để xuất', 'warn'); return; }
   const headers = ['Ngày', 'Mô tả', 'Danh mục', 'Thành viên', 'Phân loại', 'Loại', 'Số tiền (đ)'];
@@ -1989,7 +2016,6 @@ function exportCSV() {
   toast('Đã xuất file CSV', 'success');
 }
 
-/* ===== EXPORT PDF ===== */
 function exportPDF() {
   if (transactions.length === 0) { toast('Chưa có dữ liệu để xuất', 'warn'); return; }
   const { jsPDF } = window.jspdf;
@@ -2041,7 +2067,6 @@ function exportPDF() {
   toast('Đã xuất file PDF', 'success');
 }
 
-/* ===== BACKUP / RESTORE ===== */
 function backupData() {
   const data = { transactions, budgets, goals, healthLogs, categories, members, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -2077,7 +2102,6 @@ function restoreData(event) {
   event.target.value = '';
 }
 
-/* ===== SAMPLE DATA ===== */
 function loadSampleData() {
   if (!confirm('Tạo dữ liệu mẫu sẽ ghi đè dữ liệu hiện tại. Tiếp tục?')) return;
 
@@ -2138,10 +2162,10 @@ function loadSampleData() {
   healthLogs = [
     {
       id: 'h1', member: 'Bố', type: 'Khám bệnh',
-      title: 'Khám tổng quát tại BV Vinmec',
+      title: 'Khám tổng quát',
       date: new Date(month + '-10').toISOString().slice(0, 10),
       cost: 1200000,
-      note: 'Kết quả bình thường. Bác sĩ dặn giảm muối, tập thể dục 30 phút/ngày.',
+      note: 'Kết quả bình thường. Giảm muối, tập thể dục 30 phút/ngày.',
       images: []
     },
     {
@@ -2149,7 +2173,7 @@ function loadSampleData() {
       title: 'Tiêm vaccine cúm mùa',
       date: new Date(month + '-05').toISOString().slice(0, 10),
       cost: 350000,
-      note: 'Tiêm tại trạm y tế phường. Theo dõi 30 phút sau tiêm.',
+      note: 'Tiêm tại trạm y tế phường.',
       images: []
     },
     {
@@ -2157,7 +2181,7 @@ function loadSampleData() {
       title: 'Đơn thuốc bổ sung sắt',
       date: new Date(month + '-12').toISOString().slice(0, 10),
       cost: 180000,
-      note: 'Uống 1 viên/ngày sau ăn sáng, trong 30 ngày.',
+      note: '1 viên/ngày sau ăn sáng, 30 ngày.',
       images: []
     }
   ];
@@ -2176,7 +2200,6 @@ function clearAll() {
   toast('Đã xóa toàn bộ dữ liệu');
 }
 
-/* ===== INIT ===== */
 render();
 </script>
 </body>
