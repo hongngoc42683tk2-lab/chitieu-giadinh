@@ -5,363 +5,206 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#a78bfa">
 <title>Quản Lý Chi Tiêu Gia Đình</title>
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
-
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-:root {
-  --pastel-green:  #d8f3dc;
-  --pastel-pink:   #ffe0e9;
-  --pastel-blue:   #dbeafe;
-  --pastel-purple: #ede9fe;
-  --pastel-yellow: #fef3c7;
-  --pastel-mint:   #d1fae5;
-  --pastel-peach:  #ffe4d6;
-  --text-dark:  #2d3748;
-  --text-muted: #718096;
-  --bg-page:    #fafbff;
-  --white:      #ffffff;
-  --border:     #eef0f5;
-  --accent:     #a78bfa;
-  --accent-dark:#8b5cf6;
-  --success:    #34d399;
-  --danger:     #fb7185;
-  --radius:     16px;
-  --shadow:     0 4px 20px rgba(149, 157, 165, 0.10);
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --pastel-green:#d8f3dc;--pastel-pink:#ffe0e9;--pastel-blue:#dbeafe;
+  --pastel-purple:#ede9fe;--pastel-yellow:#fef3c7;--pastel-mint:#d1fae5;--pastel-peach:#ffe4d6;
+  --text-dark:#2d3748;--text-muted:#718096;--bg-page:#fafbff;--white:#fff;
+  --border:#eef0f5;--accent:#a78bfa;--accent-dark:#8b5cf6;--success:#34d399;--danger:#fb7185;--radius:16px;
+  --shadow:0 4px 20px rgba(149,157,165,.10)
 }
-
-body {
-  font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
-  background: var(--bg-page);
-  color: var(--text-dark);
-  line-height: 1.4;
-  min-height: 100vh;
-  padding-bottom: 24px;
+body{font-family:'Inter','Segoe UI',-apple-system,sans-serif;background:var(--bg-page);color:var(--text-dark);line-height:1.4;min-height:100vh;padding-bottom:24px}
+.app-header{background:linear-gradient(135deg,#ede9fe 0%,#dbeafe 50%,#d8f3dc 100%);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{font-size:24px;background:var(--white);width:42px;height:42px;display:grid;place-items:center;border-radius:12px;box-shadow:var(--shadow)}
+.brand h1{font-size:16px;font-weight:700}
+.subtitle{font-size:11px;color:var(--text-muted)}
+.user-badge{background:var(--white);padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;box-shadow:var(--shadow)}
+.user-badge .dot{width:7px;height:7px;background:var(--success);border-radius:50%}
+.tabs{max-width:1280px;margin:0 auto 10px;padding:0 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{padding:7px 14px;border:none;background:var(--white);border-radius:999px;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;white-space:nowrap;box-shadow:var(--shadow);transition:all .2s;flex-shrink:0}
+.tab-btn:hover{color:var(--accent-dark)}
+.tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff}
+.container{max-width:1280px;margin:0 auto;padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.tab-panel{display:none}
+.tab-panel.active{display:flex;flex-direction:column;gap:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-card{padding:10px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;box-shadow:var(--shadow);min-width:0}
+.pastel-green{background:var(--pastel-green)}
+.pastel-pink{background:var(--pastel-pink)}
+.pastel-blue{background:var(--pastel-blue)}
+.pastel-purple{background:var(--pastel-purple)}
+.pastel-yellow{background:var(--pastel-yellow)}
+.pastel-peach{background:var(--pastel-peach)}
+.stat-icon{font-size:18px;line-height:1}
+.stat-info{display:flex;flex-direction:column;min-width:0;width:100%}
+.stat-label{font-size:10px;color:var(--text-muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-value{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.card{background:var(--white);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:end}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input,select,textarea{padding:8px 9px;border:2px solid var(--border);border-radius:9px;font-size:12px;font-family:inherit;background:var(--white);color:var(--text-dark);width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(167,139,250,.15)}
+input[type="file"]{padding:4px;font-size:11px}
+.btn-primary,.btn-secondary,.btn-ghost,.btn-icon{padding:8px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:none;white-space:nowrap;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff}
+.btn-secondary{background:var(--pastel-blue);color:#1e40af}
+.btn-ghost{background:var(--bg-page);color:var(--text-muted)}
+.btn-icon{padding:5px 8px;font-size:11px;background:var(--bg-page);color:var(--text-muted)}
+.btn-delete{background:var(--pastel-pink);color:var(--danger);border:none;padding:5px 7px;border-radius:7px;font-size:11px;cursor:pointer}
+.btn-danger{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer}
+#transactionForm .btn-primary{grid-column:1/-1;padding:9px;font-size:13px}
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.chart-wrap{position:relative;height:220px}
+.list-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.list-header .card-title{margin-bottom:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters select{padding:6px 9px;font-size:11px;width:auto}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{text-align:left;padding:8px 9px;background:var(--bg-page);font-size:10px;text-transform:uppercase;color:var(--text-muted);font-weight:600;white-space:nowrap}
+thead th:first-child{border-radius:8px 0 0 8px}
+thead th:last-child{border-radius:0 8px 8px 0}
+tbody td{padding:9px;border-bottom:1px solid var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbff}
+.text-right{text-align:right}
+.type-income{color:#059669;font-weight:700}
+.type-expense{color:#e11d48;font-weight:700}
+.tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:600;white-space:nowrap;background:var(--pastel-purple);color:#6d28d9}
+.tag.member{background:var(--pastel-yellow);color:#b45309}
+.tag.cat{background:var(--pastel-mint);color:#047857}
+.tag.fixed{background:#e0e7ff;color:#3730a3}
+.tag.var{background:#fce7f3;color:#9d174d}
+.tag.health{background:#dbeafe;color:#1e40af}
+.tag.salary{background:#dcfce7;color:#166534}
+.tag.bonus{background:#fef3c7;color:#b45309}
+.tag.job2{background:#dbeafe;color:#1e40af}
+.tag.other{background:#e5e7eb;color:#374151}
+.thumb{width:32px;height:32px;object-fit:cover;border-radius:7px;cursor:pointer;border:2px solid var(--border)}
+.empty{text-align:center;padding:24px 16px;color:var(--text-muted);font-size:12px}
+.budget-item,.goal-item,.health-item,.cat-item,.member-item,.pot-item{padding:11px;border-radius:10px;background:var(--bg-page);margin-bottom:10px}
+.goal-item{border-left:4px solid var(--accent)}
+.pot-item{border-left:4px solid #38bdf8}
+.cat-item,.member-item{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cat-left{display:flex;align-items:center;gap:8px;min-width:0}
+.cat-icon-big{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:var(--white);box-shadow:var(--shadow);flex-shrink:0}
+.budget-top,.goal-top,.health-top,.pot-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.budget-name,.goal-name,.pot-name{font-weight:600;font-size:13px}
+.budget-amounts,.pot-balance{font-size:11px;color:var(--text-muted)}
+.budget-amounts b,.pot-balance b{color:var(--text-dark)}
+.progress-bar{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#34d399,#10b981)}
+.progress-fill.warn{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.progress-fill.danger{background:linear-gradient(90deg,#fb7185,#e11d48)}
+.budget-status{margin-top:5px;font-size:11px;font-weight:600}
+.budget-status.ok{color:#059669}
+.budget-status.warn{color:#d97706}
+.budget-status.danger{color:#e11d48}
+.goal-deadline{font-size:11px;color:var(--text-muted)}
+.goal-amounts{font-size:12px;margin-bottom:6px;color:var(--text-muted)}
+.goal-amounts b{color:var(--accent-dark)}
+.health-item{border-left:4px solid #60a5fa}
+.health-meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.health-desc{font-size:12px;color:var(--text-muted);background:var(--white);padding:8px;border-radius:7px;margin-top:6px}
+.health-photos{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.health-photos img{width:52px;height:52px;object-fit:cover;border-radius:7px;cursor:pointer;border:2px solid var(--border)}
+.health-cost{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#fee2e2;color:#b91c1c}
+.modal-overlay{position:fixed;inset:0;background:rgba(45,55,72,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:1000;padding:14px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--white);border-radius:var(--radius);padding:18px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
+.modal h3{font-size:15px;margin-bottom:12px}
+.modal .field{margin-bottom:10px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.modal-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.image-viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:3000;padding:14px;cursor:pointer}
+.image-viewer.show{display:flex}
+.image-viewer img{max-width:95%;max-height:95%;border-radius:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text-dark);color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:600;z-index:2000;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:#059669}
+.toast.error{background:#e11d48}
+.toast.warn{background:#d97706}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
+.settings-row:last-child{border-bottom:none}
+.settings-label{font-size:13px;font-weight:500}
+.settings-desc{font-size:11px;color:var(--text-muted)}
+.photo-preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.photo-preview img{width:48px;height:48px;object-fit:cover;border-radius:7px;border:2px solid var(--border)}
+.photo-preview .rm{position:relative}
+.photo-preview .rm button{position:absolute;top:-5px;right:-5px;background:#e11d48;color:#fff;border:none;width:18px;height:18px;border-radius:50%;font-size:10px;cursor:pointer}
+.cal-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.cal-nav{display:flex;gap:6px;align-items:center}
+.cal-nav button{background:var(--bg-page);border:none;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;font-weight:700}
+.cal-month-label{font-size:15px;font-weight:700;min-width:120px;text-align:center}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-weekdays div{text-align:center;font-size:10px;font-weight:700;color:var(--text-muted);padding:4px 0;text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{aspect-ratio:1/1;background:var(--bg-page);border-radius:8px;padding:4px;display:flex;flex-direction:column;cursor:pointer;border:2px solid transparent;overflow:hidden;min-width:0}
+.cal-cell.other-month{opacity:.35;cursor:default}
+.cal-cell.today{border-color:var(--accent);background:var(--pastel-purple)}
+.cal-cell.selected{border-color:var(--accent-dark);background:#ddd6fe}
+.cal-day{font-size:11px;font-weight:700;line-height:1}
+.cal-amounts{display:flex;flex-direction:column;gap:1px;margin-top:2px;width:100%}
+.cal-inc{font-size:8.5px;font-weight:700;color:#059669;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-exp{font-size:8.5px;font-weight:700;color:#e11d48;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day-list{margin-top:12px}
+.plan-month-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.plan-month-bar label{font-size:12px;font-weight:600;color:var(--text-muted)}
+.plan-month-input{padding:8px 10px;border:2px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit;width:auto}
+.plan-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.plan-box{padding:10px;border-radius:11px;text-align:center;box-shadow:var(--shadow)}
+.plan-box-label{font-size:9.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase}
+.plan-box-value{font-size:14px;font-weight:700;margin-top:2px}
+.plan-box.pastel-green .plan-box-value{color:#059669}
+.plan-box.pastel-pink .plan-box-value{color:#e11d48}
+.plan-box.pastel-blue .plan-box-value{color:#1e40af}
+.plan-box.pastel-yellow .plan-box-value{color:#b45309}
+.plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.export-actions{display:flex;gap:8px;flex-wrap:wrap}
+.export-actions button{flex:1;min-width:120px}
+@media(min-width:900px){
+  .stats-grid{grid-template-columns:repeat(7,1fr)}
+  .stat-card{flex-direction:row;align-items:center;padding:14px;gap:8px}
+  .stat-icon{font-size:22px}
+  .stat-value{font-size:14px}
+  .form-grid{grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 1fr auto}
+  #transactionForm .btn-primary{grid-column:auto}
+  .chart-wrap{height:260px}
 }
-
-/* ===== HEADER ===== */
-.app-header {
-  background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 50%, #d8f3dc 100%);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  box-shadow: var(--shadow);
-  position: sticky; top: 0; z-index: 100;
-}
-.header-inner {
-  max-width: 1280px; margin: 0 auto;
-  display: flex; justify-content: space-between;
-  align-items: center; flex-wrap: wrap; gap: 10px;
-}
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-icon {
-  font-size: 24px; background: var(--white);
-  width: 42px; height: 42px;
-  display: grid; place-items: center;
-  border-radius: 12px; box-shadow: var(--shadow);
-}
-.brand h1 { font-size: 16px; font-weight: 700; }
-.subtitle { font-size: 11px; color: var(--text-muted); }
-.user-badge {
-  background: var(--white); padding: 6px 12px;
-  border-radius: 999px; display: flex; align-items: center;
-  gap: 6px; font-size: 12px; font-weight: 600;
-  box-shadow: var(--shadow);
-}
-.user-badge .dot { width: 7px; height: 7px; background: var(--success); border-radius: 50%; }
-
-/* ===== TABS ===== */
-.tabs {
-  max-width: 1280px; margin: 0 auto 10px;
-  padding: 0 14px; display: flex; gap: 6px;
-  overflow-x: auto; scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar { display: none; }
-.tab-btn {
-  padding: 7px 14px; border: none; background: var(--white);
-  border-radius: 999px; font-size: 12px; font-weight: 600;
-  color: var(--text-muted); cursor: pointer; white-space: nowrap;
-  box-shadow: var(--shadow); transition: all 0.2s; flex-shrink: 0;
-}
-.tab-btn:hover { color: var(--accent-dark); }
-.tab-btn.active {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-  color: var(--white);
-}
-
-/* ===== LAYOUT ===== */
-.container {
-  max-width: 1280px; margin: 0 auto; padding: 0 14px;
-  display: flex; flex-direction: column; gap: 12px;
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: flex; flex-direction: column; gap: 12px; }
-
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.stat-card {
-  padding: 10px 8px; border-radius: 12px;
-  display: flex; flex-direction: column; align-items: flex-start;
-  gap: 4px; box-shadow: var(--shadow); min-width: 0;
-}
-.pastel-green  { background: var(--pastel-green);  }
-.pastel-pink   { background: var(--pastel-pink);   }
-.pastel-blue   { background: var(--pastel-blue);   }
-.pastel-purple { background: var(--pastel-purple); }
-.pastel-yellow { background: var(--pastel-yellow); }
-.pastel-peach  { background: var(--pastel-peach);  }
-
-.stat-icon { font-size: 18px; line-height: 1; }
-.stat-info { display: flex; flex-direction: column; min-width: 0; width: 100%; }
-.stat-label { font-size: 10px; color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stat-value { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-
-.card { background: var(--white); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
-.card-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-
-/* ===== FORM ===== */
-.form-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; align-items: end; }
-.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.field label {
-  font-size: 10px; font-weight: 600; color: var(--text-muted);
-  text-transform: uppercase; letter-spacing: 0.2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-input, select, textarea {
-  padding: 8px 9px; border: 2px solid var(--border);
-  border-radius: 9px; font-size: 12px; font-family: inherit;
-  background: var(--white); color: var(--text-dark); width: 100%; min-width: 0;
-}
-input:focus, select:focus, textarea:focus {
-  outline: none; border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.15);
-}
-input[type="file"] { padding: 4px; font-size: 11px; }
-
-.btn-primary, .btn-secondary, .btn-ghost, .btn-icon {
-  padding: 8px 14px; border-radius: 9px; font-size: 12px;
-  font-weight: 600; cursor: pointer; border: none;
-  white-space: nowrap; font-family: inherit;
-}
-.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; }
-.btn-secondary { background: var(--pastel-blue); color: #1e40af; }
-.btn-ghost { background: var(--bg-page); color: var(--text-muted); }
-.btn-icon { padding: 5px 8px; font-size: 11px; background: var(--bg-page); color: var(--text-muted); }
-.btn-delete {
-  background: var(--pastel-pink); color: var(--danger);
-  border: none; padding: 5px 7px; border-radius: 7px;
-  font-size: 11px; cursor: pointer;
-}
-#transactionForm .btn-primary { grid-column: 1 / -1; padding: 9px; font-size: 13px; }
-
-.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-.chart-wrap { position: relative; height: 220px; }
-
-.list-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.list-header .card-title { margin-bottom: 0; }
-.filters { display: flex; gap: 6px; flex-wrap: wrap; }
-.filters select { padding: 6px 9px; font-size: 11px; width: auto; }
-
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-thead th {
-  text-align: left; padding: 8px 9px; background: var(--bg-page);
-  font-size: 10px; text-transform: uppercase; color: var(--text-muted);
-  font-weight: 600; white-space: nowrap;
-}
-thead th:first-child { border-radius: 8px 0 0 8px; }
-thead th:last-child  { border-radius: 0 8px 8px 0; }
-tbody td { padding: 9px; border-bottom: 1px solid var(--border); }
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:hover { background: #fafbff; }
-
-.text-right { text-align: right; }
-.type-income  { color: #059669; font-weight: 700; }
-.type-expense { color: #e11d48; font-weight: 700; }
-
-.tag {
-  display: inline-block; padding: 2px 7px; border-radius: 999px;
-  font-size: 10px; font-weight: 600; white-space: nowrap;
-  background: var(--pastel-purple); color: #6d28d9;
-}
-.tag.member { background: var(--pastel-yellow); color: #b45309; }
-.tag.cat    { background: var(--pastel-mint);   color: #047857; }
-.tag.fixed  { background: #e0e7ff; color: #3730a3; }
-.tag.var    { background: #fce7f3; color: #9d174d; }
-.tag.health { background: #dbeafe; color: #1e40af; }
-
-.thumb { width: 32px; height: 32px; object-fit: cover; border-radius: 7px; cursor: pointer; border: 2px solid var(--border); }
-.empty { text-align: center; padding: 24px 16px; color: var(--text-muted); font-size: 12px; }
-
-.budget-item, .goal-item, .health-item, .cat-item, .member-item {
-  padding: 11px; border-radius: 10px; background: var(--bg-page); margin-bottom: 10px;
-}
-.goal-item { border-left: 4px solid var(--accent); }
-.cat-item, .member-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.cat-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.cat-icon-big {
-  width: 34px; height: 34px; border-radius: 9px;
-  display: grid; place-items: center; font-size: 17px;
-  background: var(--white); box-shadow: var(--shadow); flex-shrink: 0;
-}
-
-.budget-top, .goal-top, .health-top {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 6px; flex-wrap: wrap; gap: 6px;
-}
-.budget-name, .goal-name { font-weight: 600; font-size: 13px; }
-.budget-amounts { font-size: 11px; color: var(--text-muted); }
-.budget-amounts b { color: var(--text-dark); }
-
-.progress-bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, #10b981); }
-.progress-fill.warn { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
-.progress-fill.danger { background: linear-gradient(90deg, #fb7185, #e11d48); }
-
-.budget-status { margin-top: 5px; font-size: 11px; font-weight: 600; }
-.budget-status.ok { color: #059669; }
-.budget-status.warn { color: #d97706; }
-.budget-status.danger { color: #e11d48; }
-
-.goal-deadline { font-size: 11px; color: var(--text-muted); }
-.goal-amounts { font-size: 12px; margin-bottom: 6px; color: var(--text-muted); }
-.goal-amounts b { color: var(--accent-dark); }
-
-.health-item { border-left: 4px solid #60a5fa; }
-.health-meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; align-items: center; }
-.health-desc { font-size: 12px; color: var(--text-muted); background: var(--white); padding: 8px; border-radius: 7px; margin-top: 6px; }
-.health-photos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.health-photos img { width: 52px; height: 52px; object-fit: cover; border-radius: 7px; cursor: pointer; border: 2px solid var(--border); }
-.health-cost { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #fee2e2; color: #b91c1c; }
-
-/* ===== MODAL ===== */
-.modal-overlay {
-  position: fixed; inset: 0; background: rgba(45, 55, 72, 0.5);
-  backdrop-filter: blur(4px); display: none;
-  align-items: center; justify-content: center; z-index: 1000; padding: 14px;
-}
-.modal-overlay.show { display: flex; }
-.modal {
-  background: var(--white); border-radius: var(--radius);
-  padding: 18px; max-width: 460px; width: 100%;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-  max-height: 90vh; overflow-y: auto;
-}
-.modal h3 { font-size: 15px; margin-bottom: 12px; }
-.modal .field { margin-bottom: 10px; }
-.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-.modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-.image-viewer {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-  display: none; align-items: center; justify-content: center;
-  z-index: 3000; padding: 14px; cursor: pointer;
-}
-.image-viewer.show { display: flex; }
-.image-viewer img { max-width: 95%; max-height: 95%; border-radius: 10px; }
-
-.toast {
-  position: fixed; bottom: 18px; left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: var(--text-dark); color: var(--white);
-  padding: 10px 18px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; z-index: 2000;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: none; max-width: 90vw; text-align: center;
-}
-.toast.show { transform: translateX(-50%) translateY(0); }
-.toast.success { background: #059669; }
-.toast.error   { background: #e11d48; }
-.toast.warn    { background: #d97706; }
-
-.settings-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; flex-wrap: wrap; }
-.settings-row:last-child { border-bottom: none; }
-.settings-label { font-size: 13px; font-weight: 500; }
-.settings-desc { font-size: 11px; color: var(--text-muted); }
-
-.photo-preview { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-.photo-preview img { width: 48px; height: 48px; object-fit: cover; border-radius: 7px; border: 2px solid var(--border); }
-.photo-preview .rm { position: relative; }
-.photo-preview .rm button {
-  position: absolute; top: -5px; right: -5px;
-  background: #e11d48; color: #fff; border: none;
-  width: 18px; height: 18px; border-radius: 50%; font-size: 10px; cursor: pointer;
-}
-
-/* ===== CALENDAR ===== */
-.cal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-.cal-nav { display: flex; gap: 6px; align-items: center; }
-.cal-nav button { background: var(--bg-page); border: none; border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; font-weight: 700; }
-.cal-month-label { font-size: 15px; font-weight: 700; min-width: 120px; text-align: center; }
-.cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; }
-.cal-weekdays div { text-align: center; font-size: 10px; font-weight: 700; color: var(--text-muted); padding: 4px 0; text-transform: uppercase; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.cal-cell {
-  aspect-ratio: 1 / 1; background: var(--bg-page); border-radius: 8px;
-  padding: 4px; display: flex; flex-direction: column;
-  cursor: pointer; border: 2px solid transparent; overflow: hidden; min-width: 0;
-}
-.cal-cell.other-month { opacity: 0.35; cursor: default; }
-.cal-cell.today { border-color: var(--accent); background: var(--pastel-purple); }
-.cal-cell.selected { border-color: var(--accent-dark); background: #ddd6fe; }
-.cal-day { font-size: 11px; font-weight: 700; line-height: 1; }
-.cal-amounts { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; width: 100%; }
-.cal-inc { font-size: 8.5px; font-weight: 700; color: #059669; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cal-exp { font-size: 8.5px; font-weight: 700; color: #e11d48; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cal-day-list { margin-top: 12px; }
-
-/* ===== PLAN ===== */
-.plan-month-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-.plan-month-bar label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-.plan-month-input { padding: 8px 10px; border: 2px solid var(--border); border-radius: 9px; font-size: 13px; font-family: inherit; width: auto; }
-.plan-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
-.plan-box { padding: 10px; border-radius: 11px; text-align: center; box-shadow: var(--shadow); }
-.plan-box-label { font-size: 9.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-.plan-box-value { font-size: 14px; font-weight: 700; margin-top: 2px; }
-.plan-box.pastel-green .plan-box-value { color: #059669; }
-.plan-box.pastel-pink .plan-box-value { color: #e11d48; }
-.plan-box.pastel-blue .plan-box-value { color: #1e40af; }
-.plan-box.pastel-yellow .plan-box-value { color: #b45309; }
-.plan-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-
-/* ===== DESKTOP ===== */
-@media (min-width: 900px) {
-  .stats-grid { grid-template-columns: repeat(6, 1fr); }
-  .stat-card { flex-direction: row; align-items: center; padding: 16px; gap: 10px; }
-  .stat-icon { font-size: 24px; }
-  .stat-value { font-size: 16px; }
-  .form-grid { grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto; }
-  #transactionForm .btn-primary { grid-column: auto; }
-  .chart-wrap { height: 260px; }
-}
-
-@media (max-width: 560px) {
-  .app-header { padding: 12px 14px; }
-  .brand h1 { font-size: 15px; }
-  .subtitle { display: none; }
-  .brand-icon { width: 36px; height: 36px; font-size: 20px; }
-  .tabs { padding: 0 12px; gap: 5px; }
-  .tab-btn { padding: 6px 12px; font-size: 11px; }
-  .container { padding: 0 12px; gap: 10px; }
-  .card { padding: 12px; }
-  .card-title { font-size: 13px; margin-bottom: 8px; }
-  .chart-wrap { height: 200px; }
-  .stats-grid { gap: 6px; }
-  .stat-card { padding: 8px 7px; }
-  .stat-label { font-size: 9.5px; }
-  .stat-value { font-size: 12px; }
-  .form-grid { gap: 6px; }
-  input, select, textarea { padding: 7px 8px; font-size: 11.5px; }
-  .modal { padding: 14px; }
-  .modal-grid-2 { grid-template-columns: 1fr; }
-  table { font-size: 11px; }
-  thead th, tbody td { padding: 7px 6px; }
-  .cal-day { font-size: 10px; }
-  .cal-inc, .cal-exp { font-size: 7.5px; }
-  .plan-box-value { font-size: 12.5px; }
+@media(max-width:560px){
+  .app-header{padding:12px 14px}
+  .brand h1{font-size:15px}
+  .subtitle{display:none}
+  .brand-icon{width:36px;height:36px;font-size:20px}
+  .tabs{padding:0 12px;gap:5px}
+  .tab-btn{padding:6px 12px;font-size:11px}
+  .container{padding:0 12px;gap:10px}
+  .card{padding:12px}
+  .card-title{font-size:13px;margin-bottom:8px}
+  .chart-wrap{height:200px}
+  .stats-grid{gap:6px}
+  .stat-card{padding:8px 7px}
+  .stat-label{font-size:9.5px}
+  .stat-value{font-size:12px}
+  .form-grid{gap:6px}
+  input,select,textarea{padding:7px 8px;font-size:11.5px}
+  .modal{padding:14px}
+  .modal-grid-2{grid-template-columns:1fr}
+  table{font-size:11px}
+  thead th,tbody td{padding:7px 6px}
+  .cal-day{font-size:10px}
+  .cal-inc,.cal-exp{font-size:7.5px}
+  .plan-box-value{font-size:12.5px}
 }
 </style>
 </head>
@@ -371,10 +214,7 @@ tbody tr:hover { background: #fafbff; }
   <div class="header-inner">
     <div class="brand">
       <div class="brand-icon">🏡</div>
-      <div>
-        <h1>Chi Tiêu Gia Đình</h1>
-        <p class="subtitle">Quản lý tài chính & sức khỏe thông minh</p>
-      </div>
+      <div><h1>Chi Tiêu Gia Đình</h1><p class="subtitle">Quản lý tài chính & sức khỏe thông minh</p></div>
     </div>
     <div class="user-badge"><span class="dot"></span><span>Gia đình</span></div>
   </div>
@@ -382,11 +222,13 @@ tbody tr:hover { background: #fafbff; }
 
 <nav class="tabs">
   <button class="tab-btn active" data-tab="dashboard">📊 Tổng quan</button>
+  <button class="tab-btn" data-tab="pots">🏺 Hũ tiền</button>
   <button class="tab-btn" data-tab="plan">🎯 Kế hoạch</button>
   <button class="tab-btn" data-tab="calendar">📅 Lịch</button>
   <button class="tab-btn" data-tab="goals">🏆 Mục tiêu</button>
   <button class="tab-btn" data-tab="health">🩺 Y tế</button>
   <button class="tab-btn" data-tab="transactions">📋 Giao dịch</button>
+  <button class="tab-btn" data-tab="report">📤 Báo cáo</button>
   <button class="tab-btn" data-tab="categories">🏷️ Danh mục</button>
   <button class="tab-btn" data-tab="members">👨‍👩‍👧 Thành viên</button>
   <button class="tab-btn" data-tab="settings">⚙️ Cài đặt</button>
@@ -394,15 +236,16 @@ tbody tr:hover { background: #fafbff; }
 
 <main class="container">
 
-  <!-- ===== DASHBOARD ===== -->
+  <!-- DASHBOARD -->
   <div class="tab-panel active" id="tab-dashboard">
     <section class="stats-grid">
       <div class="stat-card pastel-green"><div class="stat-icon">💵</div><div class="stat-info"><span class="stat-label">Thu nhập</span><span class="stat-value" id="totalIncome">0 đ</span></div></div>
       <div class="stat-card pastel-pink"><div class="stat-icon">💸</div><div class="stat-info"><span class="stat-label">Chi tiêu</span><span class="stat-value" id="totalExpense">0 đ</span></div></div>
-      <div class="stat-card pastel-blue"><div class="stat-icon">🏦</div><div class="stat-info"><span class="stat-label">Số dư</span><span class="stat-value" id="balance">0 đ</span></div></div>
-      <div class="stat-card pastel-yellow"><div class="stat-icon">💰</div><div class="stat-info"><span class="stat-label">Tiết kiệm</span><span class="stat-value" id="savings">0 đ</span></div></div>
+      <div class="stat-card pastel-blue"><div class="stat-icon">🏦</div><div class="stat-info"><span class="stat-label">Số dư tháng</span><span class="stat-value" id="balance">0 đ</span></div></div>
+      <div class="stat-card pastel-yellow"><div class="stat-icon">💰</div><div class="stat-info"><span class="stat-label">Tích lũy</span><span class="stat-value" id="savings">0 đ</span></div></div>
       <div class="stat-card pastel-purple"><div class="stat-icon">📌</div><div class="stat-info"><span class="stat-label">Cố định</span><span class="stat-value" id="totalFixed">0 đ</span></div></div>
       <div class="stat-card pastel-peach"><div class="stat-icon">🔀</div><div class="stat-info"><span class="stat-label">Biến động</span><span class="stat-value" id="totalVariable">0 đ</span></div></div>
+      <div class="stat-card" style="background:#e0f2fe"><div class="stat-icon">🏺</div><div class="stat-info"><span class="stat-label">Tổng các hũ</span><span class="stat-value" id="potsTotalDash">0 đ</span></div></div>
     </section>
 
     <section class="card">
@@ -413,7 +256,7 @@ tbody tr:hover { background: #fafbff; }
         <div class="plan-box pastel-blue"><div class="plan-box-label">Còn lại</div><div class="plan-box-value" id="dashPlanRemain">—</div></div>
         <div class="plan-box pastel-green"><div class="plan-box-label">% sử dụng</div><div class="plan-box-value" id="dashPlanPct">0%</div></div>
       </div>
-      <div class="progress-bar" style="margin-top:8px;"><div class="progress-fill" id="dashPlanBar" style="width:0%"></div></div>
+      <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" id="dashPlanBar" style="width:0%"></div></div>
     </section>
 
     <section class="card">
@@ -424,12 +267,18 @@ tbody tr:hover { background: #fafbff; }
         <div class="field"><label>Loại</label><select id="type"><option value="expense">Chi</option><option value="income">Thu</option></select></div>
         <div class="field"><label>Danh mục</label><select id="category"></select></div>
         <div class="field"><label>Thành viên</label><select id="member"></select></div>
-        <div class="field" id="expenseKindField"><label>Phân loại</label><select id="expenseKind"><option value="variable">🔀 Biến động</option><option value="fixed">📌 Cố định</option></select></div>
+        <div class="field" id="expenseKindField"><label>Phân loại chi</label><select id="expenseKind"><option value="variable">🔀 Biến động</option><option value="fixed">📌 Cố định</option></select></div>
+        <div class="field" id="incomeKindField" style="display:none"><label>Phân loại thu</label><select id="incomeKind">
+          <option value="Lương">💼 Lương</option>
+          <option value="Thưởng">🎁 Thưởng</option>
+          <option value="Job 2">💻 Job 2</option>
+          <option value="Other">📌 Other</option>
+        </select></div>
         <button type="submit" class="btn-primary">➕ Thêm giao dịch</button>
       </form>
-      <div style="margin-top:8px;">
-        <label style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;">Ảnh hóa đơn (tùy chọn)</label>
-        <input type="file" id="txImage" accept="image/*" style="margin-top:4px;">
+      <div style="margin-top:8px">
+        <label style="font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase">Ảnh hóa đơn (tùy chọn)</label>
+        <input type="file" id="txImage" accept="image/*" style="margin-top:4px">
         <div class="photo-preview" id="txImagePreview"></div>
       </div>
     </section>
@@ -443,13 +292,34 @@ tbody tr:hover { background: #fafbff; }
       <div class="card"><h2 class="card-title">🎯 Thực tế vs Kế hoạch theo tháng</h2><div class="chart-wrap"><canvas id="planChart"></canvas></div></div>
     </section>
 
-    <section class="card" id="warningCard" style="display:none;">
+    <section class="card" id="warningCard" style="display:none">
       <h2 class="card-title">⚠️ Cảnh báo hạn mức</h2>
       <div id="warningList"></div>
     </section>
   </div>
 
-  <!-- ===== PLAN (per-category limits) ===== -->
+  <!-- POTS -->
+  <div class="tab-panel" id="tab-pots">
+    <section class="card">
+      <div class="list-header">
+        <h2 class="card-title">🏺 Các hũ tiền</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-primary" onclick="openTransferModal()">🔄 Chuyển tiền</button>
+          <button class="btn-secondary" onclick="openPotModal()">+ Thêm hũ</button>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px">
+        Mỗi hũ là một quỹ riêng. Có thể chuyển tiền qua lại giữa các hũ bất cứ lúc nào. 2 hũ mặc định <b>Quỹ tích lũy</b> và <b>Tiền mặt tháng này</b> không thể xóa.
+      </p>
+      <div id="potList"></div>
+    </section>
+    <section class="card">
+      <h2 class="card-title">📜 Lịch sử chuyển tiền giữa các hũ</h2>
+      <div id="transferList"></div>
+    </section>
+  </div>
+
+  <!-- PLAN -->
   <div class="tab-panel" id="tab-plan">
     <section class="card">
       <div class="plan-month-bar">
@@ -464,25 +334,23 @@ tbody tr:hover { background: #fafbff; }
         <div class="plan-box pastel-green"><div class="plan-box-label">% sử dụng</div><div class="plan-box-value" id="planTotalPct">0%</div></div>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="planTotalBar" style="width:0%"></div></div>
-      <div id="planComparisonText" style="font-size:12px;color:var(--text-muted);margin-top:10px;"></div>
+      <div id="planComparisonText" style="font-size:12px;color:var(--text-muted);margin-top:10px"></div>
       <div class="plan-actions">
         <button class="btn-secondary" onclick="copyPlanFromPrevious()">📋 Sao chép tháng trước</button>
         <button class="btn-secondary" onclick="clearPlanMonth()">🗑️ Xóa hết tháng này</button>
       </div>
     </section>
-
     <section class="card">
       <h2 class="card-title">📋 Hạn mức đã đặt theo danh mục</h2>
       <div id="planCategoryList"></div>
     </section>
-
     <section class="card">
       <h2 class="card-title">📊 Thực tế vs Hạn mức từng danh mục</h2>
       <div class="chart-wrap"><canvas id="planCategoryChart"></canvas></div>
     </section>
   </div>
 
-  <!-- ===== CALENDAR ===== -->
+  <!-- CALENDAR -->
   <div class="tab-panel" id="tab-calendar">
     <section class="card">
       <div class="cal-header">
@@ -502,7 +370,7 @@ tbody tr:hover { background: #fafbff; }
     </section>
   </div>
 
-  <!-- ===== GOALS ===== -->
+  <!-- GOALS -->
   <div class="tab-panel" id="tab-goals">
     <section class="card">
       <div class="list-header">
@@ -513,14 +381,14 @@ tbody tr:hover { background: #fafbff; }
     </section>
   </div>
 
-  <!-- ===== HEALTH ===== -->
+  <!-- HEALTH -->
   <div class="tab-panel" id="tab-health">
     <section class="card">
       <div class="list-header">
         <h2 class="card-title">🩺 Nhật ký y tế gia đình</h2>
         <button class="btn-primary" onclick="openHealthModal()">+ Thêm bản ghi</button>
       </div>
-      <div class="filters" style="margin-bottom:10px;">
+      <div class="filters" style="margin-bottom:10px">
         <select id="healthFilterMember"><option value="">Tất cả thành viên</option></select>
         <select id="healthFilterType">
           <option value="">Tất cả loại</option>
@@ -537,22 +405,23 @@ tbody tr:hover { background: #fafbff; }
     </section>
   </div>
 
-  <!-- ===== TRANSACTIONS ===== -->
+  <!-- TRANSACTIONS -->
   <div class="tab-panel" id="tab-transactions">
     <section class="card">
       <div class="list-header">
         <h2 class="card-title">📋 Lịch sử giao dịch</h2>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn-secondary" onclick="exportCSV()">📤 CSV</button>
           <button class="btn-secondary" onclick="exportPDF()">📄 PDF</button>
         </div>
       </div>
-      <div class="filters" style="margin-bottom:10px;">
+      <div class="filters" style="margin-bottom:10px">
         <select id="filterMonth"><option value="">Tất cả tháng</option></select>
         <select id="filterMember"><option value="">Tất cả thành viên</option></select>
         <select id="filterType"><option value="">Tất cả loại</option><option value="income">Thu nhập</option><option value="expense">Chi tiêu</option></select>
+        <select id="filterIncomeKind"><option value="">Phân loại thu</option><option value="Lương">💼 Lương</option><option value="Thưởng">🎁 Thưởng</option><option value="Job 2">💻 Job 2</option><option value="Other">📌 Other</option></select>
         <select id="filterCategory"><option value="">Tất cả danh mục</option></select>
-        <select id="filterKind"><option value="">Tất cả phân loại</option><option value="fixed">📌 Cố định</option><option value="variable">🔀 Biến động</option></select>
+        <select id="filterKind"><option value="">Tất cả phân loại chi</option><option value="fixed">📌 Cố định</option><option value="variable">🔀 Biến động</option></select>
       </div>
       <div class="table-wrap">
         <table>
@@ -560,10 +429,43 @@ tbody tr:hover { background: #fafbff; }
           <tbody id="transactionList"></tbody>
         </table>
       </div>
+      <div id="loadMoreWrap" style="text-align:center;margin-top:10px;display:none">
+        <button class="btn-secondary" onclick="loadMoreTx()">Xem thêm</button>
+      </div>
     </section>
   </div>
 
-  <!-- ===== CATEGORIES ===== -->
+  <!-- REPORT -->
+  <div class="tab-panel" id="tab-report">
+    <section class="card">
+      <h2 class="card-title">📤 Xuất báo cáo tháng</h2>
+      <div class="field" style="margin-bottom:12px">
+        <label>Chọn tháng</label>
+        <input type="month" id="reportMonth" class="plan-month-input">
+      </div>
+      <div class="export-actions" style="margin-bottom:12px">
+        <button class="btn-secondary" onclick="exportMonthCSV()">📊 Xuất CSV</button>
+        <button class="btn-secondary" onclick="exportMonthPDF()">📄 Xuất PDF</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted)">
+        Sau khi xuất, bạn có thể <b>giữ lại dữ liệu</b> hoặc <b>reset dữ liệu chi tiêu tháng</b>. Khi reset, số dư còn lại của tháng sẽ được chuyển vào <b>Quỹ tích lũy</b>.
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="openArchiveModal()">📦 Reset chi tiêu tháng</button>
+        <button class="btn-secondary" onclick="viewArchive()">📜 Xem lịch sử đã reset</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2 class="card-title">📊 Tổng hợp tháng đã chọn</h2>
+      <div id="reportSummary" class="empty">Chưa chọn tháng</div>
+    </section>
+    <section class="card" id="archiveViewCard" style="display:none">
+      <h2 class="card-title">📜 Các tháng đã reset</h2>
+      <div id="archiveList"></div>
+    </section>
+  </div>
+
+  <!-- CATEGORIES -->
   <div class="tab-panel" id="tab-categories">
     <section class="card">
       <div class="list-header">
@@ -574,7 +476,7 @@ tbody tr:hover { background: #fafbff; }
     </section>
   </div>
 
-  <!-- ===== MEMBERS ===== -->
+  <!-- MEMBERS -->
   <div class="tab-panel" id="tab-members">
     <section class="card">
       <div class="list-header">
@@ -585,7 +487,7 @@ tbody tr:hover { background: #fafbff; }
     </section>
   </div>
 
-  <!-- ===== SETTINGS ===== -->
+  <!-- SETTINGS -->
   <div class="tab-panel" id="tab-settings">
     <section class="card">
       <h2 class="card-title">⚙️ Cài đặt & dữ liệu</h2>
@@ -595,7 +497,7 @@ tbody tr:hover { background: #fafbff; }
       </div>
       <div class="settings-row">
         <div><div class="settings-label">📥 Khôi phục dữ liệu</div><div class="settings-desc">Nhập file JSON đã sao lưu</div></div>
-        <label class="btn-secondary" style="cursor:pointer;margin:0;">Chọn file<input type="file" accept=".json" onchange="restoreData(event)" style="display:none;"></label>
+        <label class="btn-secondary" style="cursor:pointer;margin:0">Chọn file<input type="file" accept=".json" onchange="restoreData(event)" style="display:none"></label>
       </div>
       <div class="settings-row">
         <div><div class="settings-label">🔄 Dữ liệu mẫu</div><div class="settings-desc">Xóa tất cả và tạo dữ liệu demo</div></div>
@@ -603,26 +505,20 @@ tbody tr:hover { background: #fafbff; }
       </div>
       <div class="settings-row">
         <div><div class="settings-label">🗑️ Xóa toàn bộ</div><div class="settings-desc">Không thể hoàn tác!</div></div>
-        <button class="btn-primary" style="background:linear-gradient(135deg,#fb7185,#e11d48)" onclick="clearAll()">Xóa tất cả</button>
+        <button class="btn-danger" onclick="clearAll()">Xóa tất cả</button>
       </div>
     </section>
   </div>
 
 </main>
 
-<!-- ===== MODAL: PLAN LIMIT ===== -->
+<!-- MODAL: PLAN -->
 <div class="modal-overlay" id="planModal">
   <div class="modal">
     <h3 id="planModalTitle">➕ Thêm hạn mức</h3>
     <input type="hidden" id="planEditCategory">
-    <div class="field">
-      <label>Danh mục chi tiêu</label>
-      <select id="planCategorySelect"></select>
-    </div>
-    <div class="field">
-      <label>Hạn mức (đ)</label>
-      <input type="number" id="planLimitInput" placeholder="VD: 3000000" min="0" step="1" inputmode="numeric">
-    </div>
+    <div class="field"><label>Danh mục chi tiêu</label><select id="planCategorySelect"></select></div>
+    <div class="field"><label>Hạn mức (đ)</label><input type="number" id="planLimitInput" placeholder="VD: 3000000" min="0" step="1" inputmode="numeric"></div>
     <div class="modal-actions">
       <button class="btn-ghost" onclick="closeModal('planModal')">Hủy</button>
       <button class="btn-primary" onclick="savePlanLimit()">Lưu</button>
@@ -630,7 +526,7 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
-<!-- ===== MODAL: GOAL ===== -->
+<!-- MODAL: GOAL -->
 <div class="modal-overlay" id="goalModal">
   <div class="modal">
     <h3>🏆 Thêm mục tiêu</h3>
@@ -647,7 +543,7 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
-<!-- ===== MODAL: UPDATE GOAL ===== -->
+<!-- MODAL: UPDATE GOAL -->
 <div class="modal-overlay" id="goalUpdateModal">
   <div class="modal">
     <h3 id="goalUpdateTitle">Cập nhật mục tiêu</h3>
@@ -660,7 +556,7 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
-<!-- ===== MODAL: CATEGORY ===== -->
+<!-- MODAL: CATEGORY -->
 <div class="modal-overlay" id="categoryModal">
   <div class="modal">
     <h3 id="categoryModalTitle">Thêm danh mục</h3>
@@ -677,7 +573,7 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
-<!-- ===== MODAL: MEMBER ===== -->
+<!-- MODAL: MEMBER -->
 <div class="modal-overlay" id="memberModal">
   <div class="modal">
     <h3 id="memberModalTitle">Thêm thành viên</h3>
@@ -693,7 +589,7 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
-<!-- ===== MODAL: HEALTH ===== -->
+<!-- MODAL: HEALTH -->
 <div class="modal-overlay" id="healthModal">
   <div class="modal">
     <h3 id="healthModalTitle">🩺 Thêm bản ghi y tế</h3>
@@ -724,20 +620,92 @@ tbody tr:hover { background: #fafbff; }
   </div>
 </div>
 
+<!-- MODAL: ARCHIVE -->
+<div class="modal-overlay" id="archiveModal">
+  <div class="modal">
+    <h3>📦 Reset chi tiêu tháng</h3>
+    <div class="field"><label>Tháng cần reset</label><input type="month" id="archiveMonth" class="plan-month-input" style="width:100%"></div>
+    <div id="archiveSummary" style="background:var(--bg-page);padding:12px;border-radius:10px;font-size:12px;margin-bottom:10px;line-height:1.6"></div>
+    <div style="background:#fef3c7;padding:10px;border-radius:8px;font-size:11.5px;color:#92400e;margin-bottom:10px">
+      ⚠️ <b>Lưu ý:</b> Khi reset, các giao dịch của tháng sẽ bị xóa. <b>Số dư còn lại</b> sẽ được cộng vào <b>Quỹ tích lũy</b>.
+    </div>
+    <div class="field">
+      <label>Loại dữ liệu cần xóa</label>
+      <select id="archiveMode">
+        <option value="expense">Chỉ xóa khoản CHI TIÊU (giữ thu nhập)</option>
+        <option value="both">Xóa cả THU NHẬP và CHI TIÊU</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('archiveModal')">Hủy</button>
+      <button class="btn-primary" onclick="confirmArchive()">📦 Reset tháng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RESET CONFIRM -->
+<div class="modal-overlay" id="resetConfirmModal">
+  <div class="modal">
+    <h3>📤 Đã xuất báo cáo</h3>
+    <p id="resetConfirmMsg" style="font-size:13px;color:var(--text-muted);margin-bottom:12px"></p>
+    <div style="background:var(--bg-page);padding:12px;border-radius:10px;font-size:12.5px;margin-bottom:12px"><b>Bạn muốn làm gì tiếp theo?</b></div>
+    <div class="modal-actions" style="flex-direction:column;gap:8px;align-items:stretch">
+      <button class="btn-primary" onclick="closeModal('resetConfirmModal');closeModal('archiveModal')">👌 Giữ lại dữ liệu</button>
+      <button class="btn-danger" onclick="closeModal('resetConfirmModal');archiveMonthNow()">🗑️ Reset chi tiêu tháng này</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: POT -->
+<div class="modal-overlay" id="potModal">
+  <div class="modal">
+    <h3 id="potModalTitle">Thêm hũ tiền</h3>
+    <input type="hidden" id="potEditId">
+    <div class="modal-grid-2">
+      <div class="field"><label>Tên hũ</label><input type="text" id="potName" placeholder="VD: Tiết kiệm học phí"></div>
+      <div class="field"><label>Biểu tượng (emoji)</label><input type="text" id="potIcon" placeholder="🏺" maxlength="4" value="🏺"></div>
+    </div>
+    <div class="field"><label>Số dư ban đầu (đ)</label><input type="number" id="potBalance" placeholder="0" min="0" step="1" inputmode="numeric" value="0"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('potModal')">Hủy</button>
+      <button class="btn-primary" onclick="savePot()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TRANSFER -->
+<div class="modal-overlay" id="transferModal">
+  <div class="modal">
+    <h3>🔄 Chuyển tiền giữa các hũ</h3>
+    <div class="field"><label>Hũ nguồn (trừ tiền)</label><select id="transferFrom"></select></div>
+    <div class="field"><label>Hũ đích (cộng tiền)</label><select id="transferTo"></select></div>
+    <div class="field"><label>Số tiền (đ)</label><input type="number" id="transferAmount" placeholder="VD: 1000000" min="0" step="1" inputmode="numeric"></div>
+    <div class="field"><label>Ghi chú (tùy chọn)</label><input type="text" id="transferNote" placeholder="VD: Trích quỹ du lịch"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('transferModal')">Hủy</button>
+      <button class="btn-primary" onclick="doTransfer()">Chuyển</button>
+    </div>
+  </div>
+</div>
+
 <div class="image-viewer" id="imageViewer" onclick="closeImageViewer()"><img id="imageViewerImg" src="" alt="preview"></div>
 <div class="toast" id="toast"></div>
 
 <script>
 if (window.ChartDataLabels) Chart.register(window.ChartDataLabels);
 
-/* ===== CONSTANTS ===== */
+/* ===== KEYS ===== */
 const KEYS = {
-  tx: 'family_expenses_v9',
+  tx: 'family_expenses_v10',
   goal: 'family_goals_v1',
   health: 'family_health_v2',
   cat: 'family_categories_v1',
   member: 'family_members_v1',
-  plan: 'family_monthly_category_plans_v2'
+  plan: 'family_monthly_category_plans_v3',
+  archive: 'family_archived_months_v1',
+  savings: 'family_accumulated_savings_v1',
+  pots: 'family_pots_v1',
+  transfers: 'family_pot_transfers_v1'
 };
 
 const PASTEL_COLORS = ['#a78bfa','#f472b6','#60a5fa','#34d399','#fbbf24','#fb7185','#c084fc','#38bdf8','#facc15','#4ade80'];
@@ -750,10 +718,16 @@ const state = {
   categories: JSON.parse(localStorage.getItem(KEYS.cat) || 'null'),
   members: JSON.parse(localStorage.getItem(KEYS.member) || 'null'),
   plans: JSON.parse(localStorage.getItem(KEYS.plan) || '{}'),
+  archives: JSON.parse(localStorage.getItem(KEYS.archive) || '[]'),
+  accumulatedSavings: Number(localStorage.getItem(KEYS.savings) || 0),
+  pots: JSON.parse(localStorage.getItem(KEYS.pots) || 'null'),
+  transfers: JSON.parse(localStorage.getItem(KEYS.transfers) || '[]'),
   charts: { pie: null, line: null, kind: null, plan: null, planCat: null },
   cal: { year: new Date().getFullYear(), month: new Date().getMonth(), selected: new Date().toISOString().slice(0, 10) },
   pendingHealthImages: [],
-  pendingTxImage: null
+  pendingTxImage: null,
+  txPageSize: 50,
+  txShownCount: 50
 };
 
 if (!state.categories?.length) {
@@ -775,6 +749,12 @@ if (!state.members?.length) {
     { id: 'm2', name: 'Mẹ', icon: '👩' },
     { id: 'm3', name: 'Con', icon: '🧒' },
     { id: 'm4', name: 'Cả nhà', icon: '👨‍👩‍👧' }
+  ];
+}
+if (!state.pots || !state.pots.length) {
+  state.pots = [
+    { id: 'pot_accum', name: 'Quỹ tích lũy', icon: '💰', fixed: true, role: 'accum' },
+    { id: 'pot_cash', name: 'Tiền mặt tháng này', icon: '💵', fixed: true, role: 'cash' }
   ];
 }
 
@@ -800,10 +780,17 @@ const genId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 const nowMonth = () => new Date().toISOString().slice(0, 7);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const escAttr = s => String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;');
-
 const catIcon = name => (state.categories.find(c => c.name === name)?.icon) || '📌';
 const memberIcon = name => (state.members.find(m => m.name === name)?.icon) || '👤';
 const memberDisp = name => name ? `${memberIcon(name)} ${esc(name)}` : '—';
+
+const INCOME_KINDS = [
+  { value: 'Lương', label: '💼 Lương', cls: 'salary' },
+  { value: 'Thưởng', label: '🎁 Thưởng', cls: 'bonus' },
+  { value: 'Job 2', label: '💻 Job 2', cls: 'job2' },
+  { value: 'Other', label: '📌 Other', cls: 'other' }
+];
+const incomeKindInfo = v => INCOME_KINDS.find(k => k.value === v) || INCOME_KINDS[3];
 
 function toast(msg, type = '') {
   const el = $('toast');
@@ -820,14 +807,32 @@ function saveAll() {
   localStorage.setItem(KEYS.cat, JSON.stringify(state.categories));
   localStorage.setItem(KEYS.member, JSON.stringify(state.members));
   localStorage.setItem(KEYS.plan, JSON.stringify(state.plans));
+  localStorage.setItem(KEYS.archive, JSON.stringify(state.archives));
+  localStorage.setItem(KEYS.savings, String(state.accumulatedSavings));
+  localStorage.setItem(KEYS.pots, JSON.stringify(state.pots));
+  localStorage.setItem(KEYS.transfers, JSON.stringify(state.transfers));
 }
 
 /* ===== PLAN HELPERS ===== */
 const getPlan = month => state.plans[month] || {};
 const totalLimit = month => Object.values(getPlan(month)).reduce((s, v) => s + (Number(v) || 0), 0);
-const monthActual = month => state.transactions.reduce((s, t) => s + (t.type === 'expense' && t.date.startsWith(month) ? t.amount : 0), 0);
-const catActual = (month, cat) => state.transactions.reduce((s, t) => s + (t.type === 'expense' && t.category === cat && t.date.startsWith(month) ? t.amount : 0), 0);
 
+function monthStats(month) {
+  let inc = 0, exp = 0, fixed = 0, variable = 0;
+  for (const t of state.transactions) {
+    if (!t.date.startsWith(month)) continue;
+    if (t.type === 'income') inc += t.amount;
+    else { exp += t.amount; if (t.kind === 'fixed') fixed += t.amount; else variable += t.amount; }
+  }
+  return { inc, exp, fixed, variable };
+}
+function catActual(month, cat) {
+  let sum = 0;
+  for (const t of state.transactions) {
+    if (t.type === 'expense' && t.category === cat && t.date.startsWith(month)) sum += t.amount;
+  }
+  return sum;
+}
 function setLimit(month, cat, val) {
   if (!state.plans[month]) state.plans[month] = {};
   if (val > 0) state.plans[month][cat] = val;
@@ -837,8 +842,26 @@ function setLimit(month, cat, val) {
   }
 }
 
+/* ===== POTS ===== */
+function potBalance(pot) {
+  if (pot.role === 'accum') return state.accumulatedSavings;
+  if (pot.role === 'cash') {
+    const st = monthStats(nowMonth());
+    return st.inc - st.exp;
+  }
+  return Number(pot.balance) || 0;
+}
+const getPot = id => state.pots.find(p => p.id === id);
+
+function totalAccumulated() {
+  return state.pots.reduce((s, p) => p.role === 'cash' ? s : s + potBalance(p), 0);
+}
+function totalAllPots() {
+  return state.pots.reduce((s, p) => s + potBalance(p), 0);
+}
+
 /* ===== IMAGE ===== */
-function compressImage(file, maxSize = 800) {
+function compressImage(file, maxSize = 480, quality = 0.55) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -852,7 +875,7 @@ function compressImage(file, maxSize = 800) {
         const canvas = document.createElement('canvas');
         canvas.width = w; canvas.height = h;
         canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.7));
+        resolve(canvas.toDataURL('image/jpeg', quality));
       };
       img.onerror = reject;
       img.src = e.target.result;
@@ -873,11 +896,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     currentTab = btn.dataset.tab;
     $('tab-' + currentTab).classList.add('active');
-    // Chỉ render nội dung tab vừa mở — tránh lag
     if (currentTab === 'dashboard') { renderDashboard(); renderCharts(); }
+    else if (currentTab === 'pots') renderPots();
     else if (currentTab === 'plan') renderPlan();
     else if (currentTab === 'calendar') renderCalendar();
     else if (currentTab === 'transactions') renderTable();
+    else if (currentTab === 'report') renderReport();
     else if (currentTab === 'goals') renderGoals();
     else if (currentTab === 'health') renderHealth();
     else if (currentTab === 'categories') renderCategories();
@@ -885,11 +909,11 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-/* ===== RENDER CHUNG SAU KHI ĐỔI DỮ LIỆU ===== */
 function refreshAll() {
   saveAll();
   renderDashboard();
   renderCharts();
+  renderPots();
   renderPlan();
   renderCalendar();
   renderTable();
@@ -897,35 +921,28 @@ function refreshAll() {
   renderHealth();
   renderCategories();
   renderMembers();
+  renderReport();
   populateSelects();
-  toggleExpenseKind();
+  toggleKindFields();
 }
 
 /* ===== DASHBOARD ===== */
 function renderDashboard() {
   const month = nowMonth();
-  let inc = 0, exp = 0, fixed = 0, variable = 0;
-  for (const t of state.transactions) {
-    if (!t.date.startsWith(month)) continue;
-    if (t.type === 'income') inc += t.amount;
-    else {
-      exp += t.amount;
-      if (t.kind === 'fixed') fixed += t.amount;
-      else variable += t.amount;
-    }
-  }
-  $('totalIncome').textContent = fmt(inc);
-  $('totalExpense').textContent = fmt(exp);
-  $('balance').textContent = fmt(inc - exp);
-  $('savings').textContent = fmt(Math.max(0, inc - exp));
-  $('totalFixed').textContent = fmt(fixed);
-  $('totalVariable').textContent = fmt(variable);
+  const st = monthStats(month);
+  $('totalIncome').textContent = fmt(st.inc);
+  $('totalExpense').textContent = fmt(st.exp);
+  $('balance').textContent = fmt(st.inc - st.exp);
+  $('savings').textContent = fmt(totalAccumulated());
+  $('totalFixed').textContent = fmt(st.fixed);
+  $('totalVariable').textContent = fmt(st.variable);
+  $('potsTotalDash').textContent = fmt(totalAllPots());
 
   const limit = totalLimit(month);
-  const remain = limit - exp;
-  const pct = limit > 0 ? Math.min(100, exp / limit * 100) : 0;
+  const remain = limit - st.exp;
+  const pct = limit > 0 ? Math.min(100, st.exp / limit * 100) : 0;
   $('dashPlanLimit').textContent = limit > 0 ? fmt(limit) : 'Chưa đặt';
-  $('dashPlanActual').textContent = fmt(exp);
+  $('dashPlanActual').textContent = fmt(st.exp);
   $('dashPlanRemain').textContent = limit > 0 ? (remain >= 0 ? fmt(remain) : '-' + fmt(Math.abs(remain))) : '—';
   $('dashPlanPct').textContent = limit > 0 ? pct.toFixed(0) + '%' : '—';
   const bar = $('dashPlanBar');
@@ -954,19 +971,150 @@ function renderWarnings(month) {
         <div class="budget-name">${w.over ? '🚨' : '⚠️'} ${catIcon(w.cat)} ${esc(w.cat)}</div>
         <div class="budget-amounts"><b style="color:${w.over ? '#e11d48' : '#d97706'}">${w.pct.toFixed(0)}%</b></div>
       </div>
-      <div class="budget-status ${w.over ? 'danger' : 'warn'}">
-        ${w.over ? `Vượt ${fmt(w.spent - w.lim)}` : `Còn ${fmt(w.lim - w.spent)}`}
-      </div>
+      <div class="budget-status ${w.over ? 'danger' : 'warn'}">${w.over ? `Vượt ${fmt(w.spent - w.lim)}` : `Còn ${fmt(w.lim - w.spent)}`}</div>
     </div>`).join('');
 }
 
-/* ===== CHARTS (chỉ render khi tab dashboard active) ===== */
+/* ===== POTS RENDER ===== */
+function renderPots() {
+  const list = $('potList');
+  list.innerHTML = state.pots.map(p => {
+    const bal = potBalance(p);
+    return `<div class="pot-item">
+      <div class="pot-top">
+        <div class="pot-name">${p.icon} ${esc(p.name)}${p.role === 'accum' ? ' <span class="tag" style="font-size:9px">nhận reset</span>' : ''}${p.role === 'cash' ? ' <span class="tag var" style="font-size:9px">tự động</span>' : ''}</div>
+        <div class="pot-balance"><b>${fmt(bal)}</b></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">
+        ${p.role === 'accum' ? 'Nhận số dư còn lại mỗi khi reset tháng.' : p.role === 'cash' ? 'Số dư = Thu − Chi của tháng hiện tại (tự động).' : 'Hũ tiết kiệm tự tạo.'}
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-secondary" style="padding:6px 10px;font-size:11px" onclick="openTransferModal('${p.id}')">🔄 Chuyển</button>
+        ${!p.fixed ? `<button class="btn-icon" onclick="openPotEdit('${p.id}')">✏️ Sửa</button><button class="btn-delete" onclick="removePot('${p.id}')">🗑️ Xóa</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const tr = $('transferList');
+  if (!state.transfers.length) {
+    tr.innerHTML = '<div class="empty">Chưa có giao dịch chuyển tiền nào.</div>';
+  } else {
+    tr.innerHTML = state.transfers.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 30).map(t => {
+      const from = getPot(t.from), to = getPot(t.to);
+      return `<div class="pot-item" style="border-left:4px solid #a78bfa">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div style="font-size:12.5px">
+            <b>${from?.icon || '🏺'} ${esc(from?.name || t.from)}</b> → <b>${to?.icon || '🏺'} ${esc(to?.name || t.to)}</b>
+            ${t.note ? `<div style="font-size:11px;color:var(--text-muted)">📝 ${esc(t.note)}</div>` : ''}
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700;color:var(--accent-dark)">${fmt(t.amount)}</div>
+            <div style="font-size:10.5px;color:var(--text-muted)">${new Date(t.date).toLocaleDateString('vi-VN')} ${new Date(t.date).toLocaleTimeString('vi-VN', {hour:'2-digit',minute:'2-digit'})}</div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function openPotModal() {
+  $('potModalTitle').textContent = 'Thêm hũ tiền';
+  $('potEditId').value = '';
+  $('potName').value = '';
+  $('potIcon').value = '🏺';
+  $('potBalance').value = 0;
+  $('potModal').classList.add('show');
+}
+function openPotEdit(id) {
+  const p = getPot(id); if (!p) return;
+  $('potModalTitle').textContent = 'Sửa hũ tiền';
+  $('potEditId').value = id;
+  $('potName').value = p.name;
+  $('potIcon').value = p.icon;
+  $('potBalance').value = p.balance || 0;
+  $('potModal').classList.add('show');
+}
+function savePot() {
+  const id = $('potEditId').value, name = $('potName').value.trim(), icon = $('potIcon').value.trim() || '🏺', balance = cleanNum($('potBalance').value);
+  if (!name) { toast('Nhập tên hũ', 'error'); return; }
+  if (id) {
+    const p = getPot(id); if (!p) return;
+    p.name = name; p.icon = icon;
+    if (p.role !== 'accum' && p.role !== 'cash') p.balance = balance;
+  } else {
+    state.pots.push({ id: genId(), name, icon, balance, fixed: false });
+  }
+  saveAll(); renderPots(); renderDashboard(); closeModal('potModal');
+  toast(id ? 'Đã cập nhật hũ' : 'Đã thêm hũ', 'success');
+}
+function removePot(id) {
+  const p = getPot(id); if (!p) return;
+  if (p.fixed) { toast('Hũ mặc định không thể xóa', 'warn'); return; }
+  if (!confirm(`Xóa hũ "${p.name}"? Số dư hiện tại sẽ mất.`)) return;
+  state.pots = state.pots.filter(x => x.id !== id);
+  saveAll(); renderPots(); renderDashboard(); toast('Đã xóa hũ');
+}
+
+function openTransferModal(fromId) {
+  const opts = state.pots.map(p => `<option value="${escAttr(p.id)}">${p.icon} ${esc(p.name)} (${fmt(potBalance(p))})</option>`).join('');
+  $('transferFrom').innerHTML = opts;
+  $('transferTo').innerHTML = opts;
+  if (fromId) $('transferFrom').value = fromId;
+  $('transferAmount').value = '';
+  $('transferNote').value = '';
+  $('transferModal').classList.add('show');
+}
+
+function applyPotDelta(pot, delta) {
+  if (pot.role === 'accum') {
+    state.accumulatedSavings += delta;
+  } else if (pot.role === 'cash') {
+    // Tiền mặt tháng: tạo giao dịch đối ứng
+    const otherCat = state.categories.find(c => c.name === 'Khác')?.name || state.categories[0].name;
+    const mem = state.members[0]?.name || '';
+    if (delta < 0) {
+      state.transactions.push({
+        id: genId(), desc: 'Chuyển sang hũ khác', amount: -delta, type: 'expense',
+        category: otherCat, member: mem, kind: 'variable',
+        date: new Date().toISOString(), source: 'pot-transfer'
+      });
+    } else {
+      state.transactions.push({
+        id: genId(), desc: 'Nhận từ hũ khác', amount: delta, type: 'income',
+        category: otherCat, member: mem, kind: 'variable', incomeKind: 'Other',
+        date: new Date().toISOString(), source: 'pot-transfer'
+      });
+    }
+  } else {
+    pot.balance = (Number(pot.balance) || 0) + delta;
+  }
+}
+
+function doTransfer() {
+  const fromId = $('transferFrom').value, toId = $('transferTo').value;
+  const amount = cleanNum($('transferAmount').value), note = $('transferNote').value.trim();
+  if (!fromId || !toId) { toast('Chọn hũ', 'error'); return; }
+  if (fromId === toId) { toast('Hũ nguồn và đích phải khác nhau', 'error'); return; }
+  if (amount <= 0) { toast('Nhập số tiền > 0', 'error'); return; }
+
+  const from = getPot(fromId), to = getPot(toId);
+  const fromBal = potBalance(from);
+  if (fromBal < amount) {
+    if (!confirm(`Hũ nguồn chỉ còn ${fmt(fromBal)}. Vẫn chuyển?`)) return;
+  }
+
+  applyPotDelta(from, -amount);
+  applyPotDelta(to, amount);
+  state.transfers.push({ id: genId(), from: fromId, to: toId, amount, note, date: new Date().toISOString() });
+
+  saveAll(); renderPots(); renderDashboard(); closeModal('transferModal');
+  toast(`Đã chuyển ${fmt(amount)} từ ${from.name} → ${to.name}`, 'success');
+}
+
+/* ===== CHARTS ===== */
 function renderCharts() {
   if (currentTab !== 'dashboard') return;
-  renderPie();
-  renderLine();
-  renderKind();
-  renderPlanChart();
+  renderPie(); renderLine(); renderKind(); renderPlanChart();
 }
 
 function renderPie() {
@@ -994,10 +1142,7 @@ function renderPie() {
         tooltip: { callbacks: { label: c => `${c.label}: ${fmt(c.parsed)}` } },
         datalabels: {
           color: '#fff', font: { size: 9, weight: 'bold' }, anchor: 'center', align: 'center',
-          formatter: v => {
-            const p = total ? v / total * 100 : 0;
-            return p < 5 ? '' : fmtChart(v) + '\n' + p.toFixed(0) + '%';
-          }
+          formatter: v => { const p = total ? v / total * 100 : 0; return p < 5 ? '' : fmtChart(v) + '\n' + p.toFixed(0) + '%'; }
         }
       }
     }
@@ -1028,16 +1173,11 @@ function renderLine() {
       ]
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      layout: { padding: { top: 16 } },
+      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 16 } },
       plugins: {
         legend: { position: 'top', labels: { boxWidth: 9, padding: 8, font: { size: 10 } } },
         tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y)}` } },
-        datalabels: {
-          font: { size: 9, weight: 'bold' }, color: c => c.dataset.borderColor,
-          anchor: 'end', align: 'top', offset: 2, clamp: true,
-          formatter: v => v > 0 ? fmtChart(v) : ''
-        }
+        datalabels: { font: { size: 9, weight: 'bold' }, color: c => c.dataset.borderColor, anchor: 'end', align: 'top', offset: 2, clamp: true, formatter: v => v > 0 ? fmtChart(v) : '' }
       },
       scales: {
         y: { beginAtZero: true, ticks: { callback: v => fmtShort(v), font: { size: 9 } }, grid: { color: '#f0f0f5' } },
@@ -1049,21 +1189,16 @@ function renderLine() {
 
 function renderKind() {
   const month = nowMonth();
-  let fixed = 0, variable = 0;
-  for (const t of state.transactions) {
-    if (t.type !== 'expense' || !t.date.startsWith(month)) continue;
-    if (t.kind === 'fixed') fixed += t.amount; else variable += t.amount;
-  }
+  const st = monthStats(month);
   const ctx = $('kindChart').getContext('2d');
   if (state.charts.kind) state.charts.kind.destroy();
-  if (!fixed && !variable) { ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); return; }
+  if (!st.fixed && !st.variable) { ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); return; }
 
   state.charts.kind = new Chart(ctx, {
     type: 'bar',
-    data: { labels: ['📌 Cố định', '🔀 Biến động'], datasets: [{ data: [fixed, variable], backgroundColor: ['#a78bfa', '#f472b6'], borderRadius: 8, barThickness: 56 }] },
+    data: { labels: ['📌 Cố định', '🔀 Biến động'], datasets: [{ data: [st.fixed, st.variable], backgroundColor: ['#a78bfa', '#f472b6'], borderRadius: 8, barThickness: 56 }] },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      layout: { padding: { top: 20 } },
+      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 20 } },
       plugins: {
         legend: { display: false },
         tooltip: { callbacks: { label: c => fmt(c.parsed.y) } },
@@ -1080,7 +1215,7 @@ function renderKind() {
 function renderPlanChart() {
   const months = [...new Set([...state.transactions.map(t => t.date.slice(0, 7)), ...Object.keys(state.plans)])].sort().slice(-6);
   const labels = months.map(m => { const [y, mo] = m.split('-'); return `T${+mo}/${y.slice(2)}`; });
-  const actual = months.map(monthActual);
+  const actual = months.map(m => monthStats(m).exp);
   const plan = months.map(totalLimit);
   const ctx = $('planChart').getContext('2d');
   if (state.charts.plan) state.charts.plan.destroy();
@@ -1096,8 +1231,7 @@ function renderPlanChart() {
       ]
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      layout: { padding: { top: 20 } },
+      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 20 } },
       plugins: {
         legend: { position: 'top', labels: { boxWidth: 10, padding: 8, font: { size: 10 } } },
         tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y)}` } },
@@ -1112,31 +1246,56 @@ function renderPlanChart() {
 }
 
 /* ===== TABLE ===== */
-function renderTable() {
-  const fm = $('filterMonth').value, fmem = $('filterMember').value, ft = $('filterType').value, fc = $('filterCategory').value, fk = $('filterKind').value;
+let filteredCache = [];
 
-  const months = [...new Set(state.transactions.map(t => t.date.slice(0, 7)))].sort().reverse();
+function filterTransactions() {
+  const fm = $('filterMonth').value, fmem = $('filterMember').value, ft = $('filterType').value;
+  const fik = $('filterIncomeKind').value;
+  const fc = $('filterCategory').value, fk = $('filterKind').value;
+  return state.transactions
+    .filter(t =>
+      (!fm || t.date.startsWith(fm)) &&
+      (!fmem || t.member === fmem) &&
+      (!ft || t.type === ft) &&
+      (!fik || (t.type === 'income' && (t.incomeKind || 'Other') === fik)) &&
+      (!fc || t.category === fc) &&
+      (!fk || (t.type === 'expense' && (t.kind || 'variable') === fk))
+    )
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
+function renderTable(resetPage = true) {
   const ms = $('filterMonth'); const prevM = ms.value;
+  const months = [...new Set(state.transactions.map(t => t.date.slice(0, 7)))].sort().reverse();
   ms.innerHTML = '<option value="">Tất cả tháng</option>' + months.map(m => { const [y, mo] = m.split('-'); return `<option value="${m}">Tháng ${mo}/${y}</option>`; }).join('');
   ms.value = prevM;
 
-  const cats = [...new Set(state.transactions.map(t => t.category))].sort();
   const cs = $('filterCategory'); const prevC = cs.value;
+  const cats = [...new Set(state.transactions.map(t => t.category))].sort();
   cs.innerHTML = '<option value="">Tất cả danh mục</option>' + cats.map(c => `<option value="${c}">${catIcon(c)} ${c}</option>`).join('');
   cs.value = prevC;
 
-  const filtered = state.transactions
-    .filter(t => (!fm || t.date.startsWith(fm)) && (!fmem || t.member === fmem) && (!ft || t.type === ft) && (!fc || t.category === fc) && (!fk || (t.kind || 'variable') === fk))
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
-
+  filteredCache = filterTransactions();
+  if (resetPage) state.txShownCount = state.txPageSize;
+  const shown = filteredCache.slice(0, state.txShownCount);
   const list = $('transactionList');
-  if (!filtered.length) { list.innerHTML = '<tr><td colspan="9" class="empty">Chưa có giao dịch</td></tr>'; return; }
 
-  list.innerHTML = filtered.map(t => {
-    const kind = t.kind || 'variable';
-    const kindTag = t.type === 'income' ? '<span class="tag">—</span>' : kind === 'fixed' ? '<span class="tag fixed">📌 Cố định</span>' : '<span class="tag var">🔀 Biến động</span>';
-    const imgHtml = t.image ? `<img class="thumb" src="${t.image}" onclick="openImageViewer('${t.image}')">` : '—';
-    const autoTag = t.source === 'health' ? ' <span class="tag health">🩺</span>' : '';
+  if (!filteredCache.length) {
+    list.innerHTML = '<tr><td colspan="9" class="empty">Chưa có giao dịch</td></tr>';
+    $('loadMoreWrap').style.display = 'none';
+    return;
+  }
+
+  list.innerHTML = shown.map(t => {
+    let kindTag;
+    if (t.type === 'income') {
+      const info = incomeKindInfo(t.incomeKind || 'Other');
+      kindTag = `<span class="tag ${info.cls}">${info.label}</span>`;
+    } else {
+      kindTag = (t.kind === 'fixed') ? '<span class="tag fixed">📌 Cố định</span>' : '<span class="tag var">🔀 Biến động</span>';
+    }
+    const imgHtml = t.image ? `<img class="thumb" loading="lazy" src="${t.image}" onclick="openImageViewer('${t.image}')">` : '—';
+    const autoTag = t.source === 'health' ? ' <span class="tag health">🩺</span>' : t.source === 'pot-transfer' ? ' <span class="tag">🔄 Hũ</span>' : '';
     return `<tr>
       <td>${new Date(t.date).toLocaleDateString('vi-VN')}</td>
       <td>${esc(t.desc)}${autoTag}</td>
@@ -1149,7 +1308,11 @@ function renderTable() {
       <td><button class="btn-delete" onclick="removeTransaction('${t.id}')">🗑️</button></td>
     </tr>`;
   }).join('');
+
+  $('loadMoreWrap').style.display = filteredCache.length > state.txShownCount ? 'block' : 'none';
 }
+
+function loadMoreTx() { state.txShownCount += state.txPageSize; renderTable(false); }
 
 /* ===== PLAN TAB ===== */
 function renderPlan() {
@@ -1159,7 +1322,8 @@ function renderPlan() {
   const plan = getPlan(month);
   const entries = Object.entries(plan).filter(([, v]) => Number(v) > 0);
   const lim = totalLimit(month);
-  const act = monthActual(month);
+  const st = monthStats(month);
+  const act = st.exp;
   const remain = lim - act;
   const pct = lim > 0 ? Math.min(100, act / lim * 100) : 0;
 
@@ -1175,13 +1339,11 @@ function renderPlan() {
   const comp = $('planComparisonText');
   if (lim > 0) {
     const d = act - lim;
-    comp.innerHTML = d > 0
-      ? `📈 Thực tế <b>vượt tổng hạn mức</b> ${fmt(d)} (${(d / lim * 100).toFixed(1)}%).`
-      : d < 0
-        ? `📉 Thực tế <b>tiết kiệm</b> ${fmt(-d)} so với tổng hạn mức.`
-        : '✅ Thực tế đúng bằng tổng hạn mức.';
+    comp.innerHTML = d > 0 ? `📈 Thực tế <b>vượt tổng hạn mức</b> ${fmt(d)} (${(d / lim * 100).toFixed(1)}%).`
+      : d < 0 ? `📉 Thực tế <b>tiết kiệm</b> ${fmt(-d)} so với tổng hạn mức.`
+      : '✅ Thực tế đúng bằng tổng hạn mức.';
   } else {
-    comp.textContent = 'ℹ️ Tháng này chưa đặt hạn mức nào. Nhấn "+ Thêm hạn mức" để bắt đầu.';
+    comp.textContent = 'ℹ️ Tháng này chưa đặt hạn mức nào.';
   }
 
   const list = $('planCategoryList');
@@ -1208,7 +1370,6 @@ function renderPlan() {
       </div>`;
     }).join('');
   }
-
   renderPlanCategoryChart(month, entries);
 }
 
@@ -1217,11 +1378,9 @@ function renderPlanCategoryChart(month, entries) {
   const ctx = $('planCategoryChart').getContext('2d');
   if (state.charts.planCat) state.charts.planCat.destroy();
   if (!entries.length) { ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); return; }
-
   const labels = entries.map(([c]) => `${catIcon(c)} ${c}`);
   const actual = entries.map(([c]) => catActual(month, c));
   const limits = entries.map(([, v]) => Number(v) || 0);
-
   state.charts.planCat = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -1232,8 +1391,7 @@ function renderPlanCategoryChart(month, entries) {
       ]
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      layout: { padding: { top: 20 } },
+      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 20 } },
       plugins: {
         legend: { position: 'top', labels: { boxWidth: 10, padding: 8, font: { size: 10 } } },
         tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y)}` } },
@@ -1255,7 +1413,6 @@ function openPlanModal() {
   $('planLimitInput').value = '';
   $('planModal').classList.add('show');
 }
-
 function editPlanLimit(cat) {
   const month = $('planMonthSelect').value || nowMonth();
   $('planModalTitle').textContent = '✏️ Sửa hạn mức: ' + cat;
@@ -1265,7 +1422,6 @@ function editPlanLimit(cat) {
   $('planLimitInput').value = getPlan(month)[cat] || '';
   $('planModal').classList.add('show');
 }
-
 function savePlanLimit() {
   const month = $('planMonthSelect').value || nowMonth();
   const cat = $('planCategorySelect').value;
@@ -1273,23 +1429,15 @@ function savePlanLimit() {
   if (!cat) { toast('Chọn danh mục', 'error'); return; }
   if (val <= 0) { toast('Nhập hạn mức > 0', 'error'); return; }
   setLimit(month, cat, val);
-  saveAll();
-  renderPlan();
-  renderDashboard();
-  closeModal('planModal');
+  saveAll(); renderPlan(); renderDashboard(); closeModal('planModal');
   toast(`Đã lưu ${cat}: ${fmt(val)}`, 'success');
 }
-
 function removePlanLimit(cat) {
   const month = $('planMonthSelect').value || nowMonth();
   if (!confirm(`Xóa hạn mức "${cat}" tháng này?`)) return;
   setLimit(month, cat, 0);
-  saveAll();
-  renderPlan();
-  renderDashboard();
-  toast('Đã xóa hạn mức');
+  saveAll(); renderPlan(); renderDashboard(); toast('Đã xóa hạn mức');
 }
-
 function copyPlanFromPrevious() {
   const month = $('planMonthSelect').value || nowMonth();
   const [y, m] = month.split('-').map(Number);
@@ -1298,17 +1446,14 @@ function copyPlanFromPrevious() {
   if (!prevPlan || !Object.keys(prevPlan).length) { toast('Tháng trước chưa có hạn mức', 'warn'); return; }
   if (!confirm('Sao chép hạn mức từ tháng trước sang tháng này?')) return;
   state.plans[month] = { ...prevPlan };
-  saveAll(); renderPlan(); renderDashboard();
-  toast('Đã sao chép', 'success');
+  saveAll(); renderPlan(); renderDashboard(); toast('Đã sao chép', 'success');
 }
-
 function clearPlanMonth() {
   const month = $('planMonthSelect').value || nowMonth();
   if (!state.plans[month] || !Object.keys(state.plans[month]).length) { toast('Tháng này chưa có hạn mức', 'warn'); return; }
   if (!confirm('Xóa toàn bộ hạn mức của tháng này?')) return;
   delete state.plans[month];
-  saveAll(); renderPlan(); renderDashboard();
-  toast('Đã xóa');
+  saveAll(); renderPlan(); renderDashboard(); toast('Đã xóa');
 }
 
 /* ===== CALENDAR ===== */
@@ -1335,7 +1480,6 @@ function renderCalendar() {
   const days = new Date(year, month + 1, 0).getDate();
   const todayStr = new Date().toISOString().slice(0, 10);
 
-  // Gom giao dịch theo ngày 1 lần
   const byDay = {};
   for (const t of state.transactions) {
     const d = t.date.slice(0, 10);
@@ -1365,7 +1509,6 @@ function renderCalendar() {
     </div>`;
   }).join('');
 
-  // Danh sách giao dịch ngày chọn
   const [y, m, d] = selected.split('-');
   $('calSelectedDate').textContent = `${d}/${m}/${y}`;
   const dayTx = (byDay[selected]?.list || []).slice().sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -1374,17 +1517,124 @@ function renderCalendar() {
 
   const inc = byDay[selected].inc, exp = byDay[selected].exp;
   list.innerHTML = `
-    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">
       Thu: <b class="type-income">+${fmt(inc)}</b> · Chi: <b class="type-expense">-${fmt(exp)}</b>
     </div>
     ${dayTx.map(t => `
-      <div class="budget-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div style="min-width:0;">
-          <div style="font-weight:600;font-size:12.5px;">${esc(t.desc)}</div>
-          <div style="font-size:10.5px;color:var(--text-muted);">${catIcon(t.category)} ${esc(t.category)} · ${memberDisp(t.member)}</div>
+      <div class="budget-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="min-width:0">
+          <div style="font-weight:600;font-size:12.5px">${esc(t.desc)}</div>
+          <div style="font-size:10.5px;color:var(--text-muted)">${catIcon(t.category)} ${esc(t.category)} · ${memberDisp(t.member)}</div>
         </div>
-        <div class="text-right type-${t.type}" style="font-size:12.5px;white-space:nowrap;">${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}</div>
+        <div class="text-right type-${t.type}" style="font-size:12.5px;white-space:nowrap">${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}</div>
       </div>`).join('')}`;
+}
+
+/* ===== REPORT & ARCHIVE ===== */
+function renderReport() {
+  const rm = $('reportMonth');
+  if (!rm.value) rm.value = nowMonth();
+  const month = rm.value;
+  const st = monthStats(month);
+  const lim = totalLimit(month);
+  const balance = st.inc - st.exp;
+
+  $('reportSummary').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <div class="plan-box pastel-green"><div class="plan-box-label">Thu nhập</div><div class="plan-box-value">${fmt(st.inc)}</div></div>
+      <div class="plan-box pastel-pink"><div class="plan-box-label">Chi tiêu</div><div class="plan-box-value">${fmt(st.exp)}</div></div>
+      <div class="plan-box pastel-blue"><div class="plan-box-label">Số dư</div><div class="plan-box-value">${fmt(balance)}</div></div>
+      <div class="plan-box pastel-yellow"><div class="plan-box-label">Hạn mức</div><div class="plan-box-value">${lim > 0 ? fmt(lim) : '—'}</div></div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--text-muted)">
+      Tổng giao dịch: <b>${state.transactions.filter(t => t.date.startsWith(month)).length}</b>
+      ${balance > 0 ? ` · Khi reset, <b style="color:#059669">${fmt(balance)}</b> sẽ được chuyển vào Quỹ tích lũy.` : ''}
+      ${balance < 0 ? ` · Tháng này âm <b style="color:#e11d48">${fmt(-balance)}</b>.` : ''}
+    </div>
+  `;
+}
+
+function viewArchive() {
+  const card = $('archiveViewCard');
+  card.style.display = 'block';
+  const list = $('archiveList');
+  if (!state.archives.length) {
+    list.innerHTML = '<div class="empty">Chưa có tháng nào được reset.</div>';
+  } else {
+    list.innerHTML = state.archives.slice().sort((a, b) => b.month.localeCompare(a.month)).map(a => `
+      <div class="budget-item" style="border-left:4px solid #a78bfa">
+        <div class="budget-top">
+          <div class="budget-name">📦 Tháng ${a.month.split('-')[1]}/${a.month.split('-')[0]}</div>
+          <div class="budget-amounts">${new Date(a.archivedAt).toLocaleDateString('vi-VN')}</div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7">
+          Thu: <b class="type-income">+${fmt(a.inc)}</b> · Chi: <b class="type-expense">-${fmt(a.exp)}</b><br>
+          Số dư chuyển vào tích lũy: <b style="color:${a.balance >= 0 ? '#059669' : '#e11d48'}">${fmt(a.balance)}</b><br>
+          Số giao dịch đã xóa: <b>${a.count}</b>
+        </div>
+      </div>
+    `).join('');
+  }
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openArchiveModal() {
+  const m = $('reportMonth').value || nowMonth();
+  $('archiveMonth').value = m;
+  updateArchiveSummary();
+  $('archiveModal').classList.add('show');
+}
+$('archiveMonth')?.addEventListener('change', updateArchiveSummary);
+
+function updateArchiveSummary() {
+  const month = $('archiveMonth').value;
+  if (!month) return;
+  const st = monthStats(month);
+  const balance = st.inc - st.exp;
+  const cnt = state.transactions.filter(t => t.date.startsWith(month)).length;
+  const already = state.archives.find(a => a.month === month);
+
+  $('archiveSummary').innerHTML = `
+    <b>Tháng ${month.split('-')[1]}/${month.split('-')[0]}</b><br>
+    Thu nhập: <b class="type-income">${fmt(st.inc)}</b><br>
+    Chi tiêu: <b class="type-expense">${fmt(st.exp)}</b><br>
+    Số dư chuyển tích lũy: <b style="color:${balance >= 0 ? '#059669' : '#e11d48'}">${fmt(balance)}</b><br>
+    Số giao dịch sẽ xóa: <b>${cnt}</b>
+    ${already ? `<br><span style="color:#e11d48">⚠️ Tháng này đã reset 1 lần lúc ${new Date(already.archivedAt).toLocaleDateString('vi-VN')}</span>` : ''}
+  `;
+}
+
+function confirmArchive() {
+  const month = $('archiveMonth').value, mode = $('archiveMode').value;
+  if (!month) { toast('Chọn tháng', 'error'); return; }
+  const st = monthStats(month);
+  const cnt = state.transactions.filter(t => t.date.startsWith(month)).length;
+  if (cnt === 0) { toast('Tháng này không có giao dịch nào để reset', 'warn'); return; }
+  $('resetConfirmMsg').innerHTML = `Bạn sẽ xóa <b>${cnt}</b> giao dịch của tháng ${month.split('-')[1]}/${month.split('-')[0]} (${mode === 'expense' ? 'chỉ chi tiêu' : 'cả thu & chi'}).<br><br>Số dư <b>${fmt(st.inc - st.exp)}</b> sẽ được cộng vào Quỹ tích lũy. Tiếp tục?`;
+  $('archiveMode').dataset.mode = mode;
+  $('resetConfirmModal').classList.add('show');
+}
+
+function archiveMonthNow() {
+  const month = $('archiveMonth').value, mode = $('archiveMode').value;
+  if (!month) return;
+  const st = monthStats(month);
+  const balance = st.inc - st.exp;
+  const countBefore = state.transactions.filter(t => t.date.startsWith(month)).length;
+
+  state.accumulatedSavings += balance;
+
+  if (mode === 'expense') {
+    state.transactions = state.transactions.filter(t => !(t.date.startsWith(month) && t.type === 'expense'));
+  } else {
+    state.transactions = state.transactions.filter(t => !t.date.startsWith(month));
+  }
+  state.healthLogs = state.healthLogs.filter(h => !h.date.startsWith(month));
+
+  state.archives.push({ month, inc: st.inc, exp: st.exp, balance, count: countBefore, mode, archivedAt: new Date().toISOString() });
+
+  saveAll(); refreshAll(); closeModal('archiveModal');
+  toast(`Đã reset tháng ${month.split('-')[1]}/${month.split('-')[0]} · ${fmt(balance)} đã vào tích lũy`, 'success');
 }
 
 /* ===== GOALS ===== */
@@ -1406,24 +1656,20 @@ function renderGoals() {
           <div class="goal-name">${done ? '✅ ' : '🎯 '}${esc(g.name)}</div>
           ${g.deadline ? `<div class="goal-deadline">📅 ${new Date(g.deadline).toLocaleDateString('vi-VN')} (${dl})</div>` : ''}
         </div>
-        <div style="display:flex;gap:5px;">
-          <button class="btn-secondary" style="padding:5px 9px;font-size:11px;" onclick="openGoalUpdate('${g.id}')">💰</button>
+        <div style="display:flex;gap:5px">
+          <button class="btn-secondary" style="padding:5px 9px;font-size:11px" onclick="openGoalUpdate('${g.id}')">💰</button>
           <button class="btn-delete" onclick="removeGoal('${g.id}')">🗑️</button>
         </div>
       </div>
       <div class="goal-amounts">Đã có: <b>${fmt(g.saved)}</b> / ${fmt(g.target)} ${!done ? `— thiếu <b>${fmt(rem)}</b>` : '— 🎉 Hoàn thành!'}</div>
       <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;${done ? 'background:linear-gradient(90deg,#34d399,#10b981);' : ''}"></div></div>
-      <div class="budget-status ok" style="margin-top:4px;">${pct.toFixed(1)}%</div>
+      <div class="budget-status ok" style="margin-top:4px">${pct.toFixed(1)}%</div>
     </div>`;
   }).join('');
 }
-
 function openGoalModal() { $('goalName').value = ''; $('goalTarget').value = ''; $('goalSaved').value = 0; $('goalDeadline').value = ''; $('goalModal').classList.add('show'); }
 function saveGoal() {
-  const name = $('goalName').value.trim();
-  const target = cleanNum($('goalTarget').value);
-  const saved = cleanNum($('goalSaved').value);
-  const deadline = $('goalDeadline').value;
+  const name = $('goalName').value.trim(), target = cleanNum($('goalTarget').value), saved = cleanNum($('goalSaved').value), deadline = $('goalDeadline').value;
   if (!name || target <= 0) { toast('Nhập tên và số tiền hợp lệ', 'error'); return; }
   state.goals.push({ id: genId(), name, target, saved, deadline });
   saveAll(); renderGoals(); closeModal('goalModal'); toast('Đã thêm mục tiêu', 'success');
@@ -1446,9 +1692,9 @@ function renderCategories() {
   const tLabel = t => t === 'income' ? 'Thu nhập' : t === 'both' ? 'Cả hai' : 'Chi tiêu';
   c.innerHTML = state.categories.map(cat => `<div class="cat-item">
     <div class="cat-left"><div class="cat-icon-big">${cat.icon}</div>
-      <div><div style="font-weight:600;font-size:13px;">${esc(cat.name)}</div><div style="font-size:10px;color:var(--text-muted);">${tLabel(cat.type)}</div></div>
+      <div><div style="font-weight:600;font-size:13px">${esc(cat.name)}</div><div style="font-size:10px;color:var(--text-muted)">${tLabel(cat.type)}</div></div>
     </div>
-    <div style="display:flex;gap:5px;">
+    <div style="display:flex;gap:5px">
       <button class="btn-icon" onclick="openCategoryEdit('${cat.id}')">✏️</button>
       <button class="btn-delete" onclick="removeCategory('${cat.id}')">🗑️</button>
     </div>
@@ -1494,9 +1740,9 @@ function renderMembers() {
     const hcnt = state.healthLogs.filter(h => h.member === m.name).length;
     return `<div class="member-item">
       <div class="cat-left"><div class="cat-icon-big">${m.icon}</div>
-        <div><div style="font-weight:600;font-size:13px;">${esc(m.name)}</div><div style="font-size:10px;color:var(--text-muted);">${cnt} giao dịch · ${hcnt} y tế</div></div>
+        <div><div style="font-weight:600;font-size:13px">${esc(m.name)}</div><div style="font-size:10px;color:var(--text-muted)">${cnt} giao dịch · ${hcnt} y tế</div></div>
       </div>
-      <div style="display:flex;gap:5px;">
+      <div style="display:flex;gap:5px">
         <button class="btn-icon" onclick="openMemberEdit('${m.id}')">✏️</button>
         <button class="btn-delete" onclick="removeMember('${m.id}')">🗑️</button>
       </div>
@@ -1547,7 +1793,7 @@ function renderHealth() {
         <div class="goal-name">${esc(h.title)}</div>
         <div class="goal-deadline">📅 ${new Date(h.date).toLocaleDateString('vi-VN')}</div>
       </div>
-      <div style="display:flex;gap:5px;">
+      <div style="display:flex;gap:5px">
         <button class="btn-icon" onclick="openHealthEdit('${h.id}')">✏️</button>
         <button class="btn-delete" onclick="removeHealth('${h.id}')">🗑️</button>
       </div>
@@ -1558,7 +1804,7 @@ function renderHealth() {
       ${h.cost > 0 ? `<span class="health-cost">💸 ${fmt(h.cost)}</span>` : ''}
     </div>
     ${h.note ? `<div class="health-desc">${esc(h.note)}</div>` : ''}
-    ${h.images?.length ? `<div class="health-photos">${h.images.map(img => `<img src="${img}" onclick="openImageViewer('${img}')">`).join('')}</div>` : ''}
+    ${h.images?.length ? `<div class="health-photos">${h.images.map(img => `<img loading="lazy" src="${img}" onclick="openImageViewer('${img}')">`).join('')}</div>` : ''}
   </div>`).join('');
 }
 function openHealthModal() {
@@ -1625,8 +1871,13 @@ function removeHealth(id) {
   saveAll(); refreshAll(); toast('Đã xóa');
 }
 
-/* ===== TRANSACTION FORM ===== */
-function toggleExpenseKind() { $('expenseKindField').style.display = $('type').value === 'income' ? 'none' : 'flex'; }
+/* ===== FORM ===== */
+function toggleKindFields() {
+  const isIncome = $('type').value === 'income';
+  $('expenseKindField').style.display = isIncome ? 'none' : 'flex';
+  $('incomeKindField').style.display = isIncome ? 'flex' : 'none';
+}
+
 function populateSelects() {
   const txType = $('type').value;
   const txCatOpts = state.categories.filter(c => c.type === 'both' || c.type === txType);
@@ -1646,28 +1897,24 @@ function populatePlanCategorySelect(selected) {
   if (selected) $('planCategorySelect').value = selected;
 }
 
-$('type').addEventListener('change', () => { toggleExpenseKind(); populateSelects(); });
+$('type').addEventListener('change', () => { toggleKindFields(); populateSelects(); });
 
 $('transactionForm').addEventListener('submit', e => {
   e.preventDefault();
-  const type = $('type').value;
-  const amt = cleanNum($('amount').value);
-  const desc = $('desc').value.trim();
+  const type = $('type').value, amt = cleanNum($('amount').value), desc = $('desc').value.trim();
   if (!desc || amt <= 0) { toast('Dữ liệu không hợp lệ', 'error'); return; }
   const tx = {
     id: genId(), desc, amount: amt, type,
     category: $('category').value, member: $('member').value,
-    kind: type === 'income' ? 'variable' : $('expenseKind').value,
+    kind: type === 'income' ? null : $('expenseKind').value,
+    incomeKind: type === 'income' ? $('incomeKind').value : null,
     image: state.pendingTxImage, date: new Date().toISOString()
   };
   state.transactions.push(tx);
   saveAll();
-  e.target.reset();
-  clearTxImage();
-  toggleExpenseKind();
-  populateSelects();
+  e.target.reset(); clearTxImage(); toggleKindFields(); populateSelects();
   if (currentTab === 'dashboard') { renderDashboard(); renderCharts(); }
-  renderPlan(); renderCalendar(); renderTable();
+  renderPlan(); renderCalendar(); renderTable(); renderPots();
   toast('Đã thêm giao dịch', 'success');
 
   if (tx.type === 'expense') {
@@ -1690,23 +1937,23 @@ function removeTransaction(id) {
   saveAll(); refreshAll(); toast('Đã xóa');
 }
 
-['filterMonth','filterMember','filterType','filterCategory','filterKind'].forEach(id => $(id).addEventListener('change', renderTable));
+['filterMonth','filterMember','filterType','filterIncomeKind','filterCategory','filterKind'].forEach(id => $(id).addEventListener('change', () => renderTable()));
 $('healthFilterMember').addEventListener('change', renderHealth);
 $('healthFilterType').addEventListener('change', renderHealth);
 $('planMonthSelect').addEventListener('change', renderPlan);
+$('reportMonth').addEventListener('change', renderReport);
 
-/* ===== TX IMAGE ===== */
+/* ===== IMAGE INPUTS ===== */
 $('txImage').addEventListener('change', async e => {
   const file = e.target.files[0];
   if (!file) { state.pendingTxImage = null; $('txImagePreview').innerHTML = ''; return; }
-  state.pendingTxImage = await compressImage(file, 700);
+  state.pendingTxImage = await compressImage(file);
   $('txImagePreview').innerHTML = `<div class="rm"><img src="${state.pendingTxImage}"><button type="button" onclick="clearTxImage()">✕</button></div>`;
 });
 function clearTxImage() { state.pendingTxImage = null; $('txImage').value = ''; $('txImagePreview').innerHTML = ''; }
 
-/* ===== HEALTH IMAGES ===== */
 $('healthImages').addEventListener('change', async e => {
-  for (const f of Array.from(e.target.files)) state.pendingHealthImages.push(await compressImage(f, 700));
+  for (const f of Array.from(e.target.files)) state.pendingHealthImages.push(await compressImage(f));
   renderHealthImagePreview();
 });
 
@@ -1715,45 +1962,58 @@ function closeModal(id) { $(id).classList.remove('show'); }
 document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('show'); }));
 
 /* ===== EXPORT ===== */
-function exportCSV() {
-  if (!state.transactions.length) { toast('Chưa có dữ liệu', 'warn'); return; }
+function exportCSV() { exportMonthCSV(nowMonth()); }
+function exportMonthCSV(month) {
+  if (!month) month = $('reportMonth').value || nowMonth();
+  const list = state.transactions.filter(t => t.date.startsWith(month)).sort((a, b) => new Date(a.date) - new Date(b.date));
+  if (!list.length) { toast('Tháng này chưa có giao dịch', 'warn'); return; }
   const head = ['Ngày','Mô tả','Danh mục','Thành viên','Phân loại','Loại','Số tiền (đ)'];
-  const rows = state.transactions.slice().sort((a, b) => new Date(a.date) - new Date(b.date)).map(t => [
-    new Date(t.date).toLocaleDateString('vi-VN'), `"${t.desc.replace(/"/g,'""')}"`, t.category, t.member || '',
-    t.type === 'income' ? '—' : (t.kind === 'fixed' ? 'Cố định' : 'Biến động'),
-    t.type === 'income' ? 'Thu nhập' : 'Chi tiêu', t.amount
-  ]);
+  const rows = list.map(t => {
+    let kindLabel;
+    if (t.type === 'income') kindLabel = incomeKindInfo(t.incomeKind || 'Other').label;
+    else kindLabel = t.kind === 'fixed' ? 'Cố định' : 'Biến động';
+    return [
+      new Date(t.date).toLocaleDateString('vi-VN'), `"${t.desc.replace(/"/g,'""')}"`, t.category, t.member || '',
+      kindLabel, t.type === 'income' ? 'Thu nhập' : 'Chi tiêu', t.amount
+    ];
+  });
   const csv = '\uFEFF' + [head.join(','), ...rows.map(r => r.join(','))].join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-  a.download = `chi-tieu-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `chi-tieu-${month}.csv`;
   a.click();
-  toast('Đã xuất CSV', 'success');
+  toast('Đã xuất CSV. Bạn có muốn reset chi tiêu tháng?', 'success');
+  setTimeout(() => {
+    $('resetConfirmMsg').innerHTML = `Bạn vừa xuất báo cáo CSV tháng <b>${month.split('-')[1]}/${month.split('-')[0]}</b>.<br><br>Bạn muốn giữ lại dữ liệu hay reset chi tiêu tháng này (số dư sẽ vào tích lũy)?`;
+    $('archiveMonth').value = month;
+    $('resetConfirmModal').classList.add('show');
+  }, 600);
 }
 
-function exportPDF() {
-  if (!state.transactions.length) { toast('Chưa có dữ liệu', 'warn'); return; }
+function exportPDF() { exportMonthPDF(nowMonth()); }
+function exportMonthPDF(month) {
+  if (!month) month = $('reportMonth').value || nowMonth();
+  const list = state.transactions.filter(t => t.date.startsWith(month));
+  if (!list.length) { toast('Tháng này chưa có giao dịch', 'warn'); return; }
+
+  const st = monthStats(month);
+  const plan = totalLimit(month);
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
-  const month = nowMonth();
-  const thisM = state.transactions.filter(t => t.date.startsWith(month));
-  const inc = thisM.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-  const exp = thisM.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-  const plan = totalLimit(month);
 
   doc.setFontSize(18); doc.setTextColor(139, 92, 246); doc.text('Bao Cao Chi Tieu Gia Dinh', 14, 20);
   doc.setFontSize(10); doc.setTextColor(120, 120, 120);
   doc.text(`Thang ${month.split('-')[1]}/${month.split('-')[0]}`, 14, 27);
   doc.text(`Ngay xuat: ${new Date().toLocaleDateString('vi-VN')}`, 14, 33);
   doc.setFontSize(11); doc.setTextColor(45, 55, 72);
-  doc.text(`Thu nhap: ${fmt(inc)}`, 14, 45);
-  doc.text(`Chi tieu: ${fmt(exp)}`, 14, 52);
-  doc.text(`So du:   ${fmt(inc - exp)}`, 14, 59);
+  doc.text(`Thu nhap: ${fmt(st.inc)}`, 14, 45);
+  doc.text(`Chi tieu: ${fmt(st.exp)}`, 14, 52);
+  doc.text(`So du:   ${fmt(st.inc - st.exp)}`, 14, 59);
   if (plan > 0) doc.text(`Tong ke hoach: ${fmt(plan)}`, 14, 66);
 
-  const rows = thisM.slice().sort((a, b) => new Date(a.date) - new Date(b.date)).map(t => [
+  const rows = list.sort((a, b) => new Date(a.date) - new Date(b.date)).map(t => [
     new Date(t.date).toLocaleDateString('vi-VN'), t.desc, t.category, t.member || '',
-    t.type === 'income' ? '-' : (t.kind === 'fixed' ? 'Co dinh' : 'Bien dong'),
+    t.type === 'income' ? incomeKindInfo(t.incomeKind || 'Other').label.replace(/[^\w\s]/g, '') : (t.kind === 'fixed' ? 'Co dinh' : 'Bien dong'),
     t.type === 'income' ? 'Thu' : 'Chi',
     (t.type === 'income' ? '+' : '-') + t.amount.toLocaleString('vi-VN') + ' d'
   ]);
@@ -1768,7 +2028,12 @@ function exportPDF() {
     columnStyles: { 6: { halign: 'right' } }
   });
   doc.save(`bao-cao-${month}.pdf`);
-  toast('Đã xuất PDF', 'success');
+  toast('Đã xuất PDF. Bạn có muốn reset chi tiêu tháng?', 'success');
+  setTimeout(() => {
+    $('resetConfirmMsg').innerHTML = `Bạn vừa xuất báo cáo PDF tháng <b>${month.split('-')[1]}/${month.split('-')[0]}</b>.<br><br>Bạn muốn giữ lại dữ liệu hay reset chi tiêu tháng này (số dư sẽ vào tích lũy)?`;
+    $('archiveMonth').value = month;
+    $('resetConfirmModal').classList.add('show');
+  }, 600);
 }
 
 /* ===== BACKUP / RESTORE / SAMPLE ===== */
@@ -1776,6 +2041,8 @@ function backupData() {
   const data = {
     transactions: state.transactions, goals: state.goals, healthLogs: state.healthLogs,
     categories: state.categories, members: state.members, plans: state.plans,
+    archives: state.archives, accumulatedSavings: state.accumulatedSavings,
+    pots: state.pots, transfers: state.transfers,
     exportedAt: new Date().toISOString()
   };
   const a = document.createElement('a');
@@ -1798,6 +2065,10 @@ function restoreData(event) {
       state.categories = data.categories || state.categories;
       state.members = data.members || state.members;
       state.plans = data.plans || data.plansByMonth || {};
+      state.archives = data.archives || [];
+      state.accumulatedSavings = Number(data.accumulatedSavings) || 0;
+      state.pots = data.pots || state.pots;
+      state.transfers = data.transfers || [];
       saveAll(); refreshAll(); toast('Đã khôi phục', 'success');
     } catch { toast('File không hợp lệ', 'error'); }
   };
@@ -1822,13 +2093,23 @@ function loadSampleData() {
     { id: 'm1', name: 'Bố', icon: '👨' }, { id: 'm2', name: 'Mẹ', icon: '👩' },
     { id: 'm3', name: 'Con', icon: '🧒' }, { id: 'm4', name: 'Cả nhà', icon: '👨‍👩‍👧' }
   ];
+  state.pots = [
+    { id: 'pot_accum', name: 'Quỹ tích lũy', icon: '💰', fixed: true, role: 'accum' },
+    { id: 'pot_cash', name: 'Tiền mặt tháng này', icon: '💵', fixed: true, role: 'cash' },
+    { id: 'pot_edu', name: 'Quỹ học phí', icon: '🎓', balance: 5000000, fixed: false },
+    { id: 'pot_trip', name: 'Quỹ du lịch', icon: '✈️', balance: 2000000, fixed: false }
+  ];
   const now = new Date();
   const thisM = nowMonth();
   const prevM = new Date(now.getFullYear(), now.getMonth() - 1, 15).toISOString().slice(0, 7);
+  const prevPrevM = new Date(now.getFullYear(), now.getMonth() - 2, 15).toISOString().slice(0, 7);
 
   const base = [
-    { desc: 'Lương bố', amount: 20000000, type: 'income', category: 'Lương', member: 'Bố', kind: 'variable' },
-    { desc: 'Lương mẹ', amount: 15000000, type: 'income', category: 'Lương', member: 'Mẹ', kind: 'variable' },
+    { desc: 'Lương bố', amount: 20000000, type: 'income', category: 'Lương', member: 'Bố', kind: null, incomeKind: 'Lương' },
+    { desc: 'Lương mẹ', amount: 15000000, type: 'income', category: 'Lương', member: 'Mẹ', kind: null, incomeKind: 'Lương' },
+    { desc: 'Thưởng dự án', amount: 5000000, type: 'income', category: 'Lương', member: 'Bố', kind: null, incomeKind: 'Thưởng' },
+    { desc: 'Job 2 freelance', amount: 3000000, type: 'income', category: 'Khác', member: 'Mẹ', kind: null, incomeKind: 'Job 2' },
+    { desc: 'Bán đồ cũ', amount: 500000, type: 'income', category: 'Khác', member: 'Cả nhà', kind: null, incomeKind: 'Other' },
     { desc: 'Tiền nhà', amount: 4000000, type: 'expense', category: 'Hóa đơn', member: 'Cả nhà', kind: 'fixed' },
     { desc: 'Tiền điện', amount: 800000, type: 'expense', category: 'Hóa đơn', member: 'Cả nhà', kind: 'fixed' },
     { desc: 'Internet', amount: 250000, type: 'expense', category: 'Hóa đơn', member: 'Cả nhà', kind: 'fixed' },
@@ -1839,9 +2120,10 @@ function loadSampleData() {
     { desc: 'Mua quần áo', amount: 800000, type: 'expense', category: 'Mua sắm', member: 'Mẹ', kind: 'variable' },
     { desc: 'Xem phim', amount: 300000, type: 'expense', category: 'Giải trí', member: 'Cả nhà', kind: 'variable' }
   ];
+
   state.transactions = [
     ...base.map(s => ({ ...s, id: genId(), image: null, date: new Date(thisM + '-15').toISOString() })),
-    { desc: 'Lương bố tháng trước', amount: 20000000, type: 'income', category: 'Lương', member: 'Bố', kind: 'variable', id: genId(), image: null, date: new Date(prevM + '-15').toISOString() },
+    { desc: 'Lương bố tháng trước', amount: 20000000, type: 'income', category: 'Lương', member: 'Bố', kind: null, incomeKind: 'Lương', id: genId(), image: null, date: new Date(prevM + '-15').toISOString() },
     { desc: 'Tiền nhà tháng trước', amount: 4000000, type: 'expense', category: 'Hóa đơn', member: 'Cả nhà', kind: 'fixed', id: genId(), image: null, date: new Date(prevM + '-15').toISOString() },
     { desc: 'Đi chợ tháng trước', amount: 2200000, type: 'expense', category: 'Ăn uống', member: 'Mẹ', kind: 'variable', id: genId(), image: null, date: new Date(prevM + '-10').toISOString() },
     { desc: 'Học phí tháng trước', amount: 3000000, type: 'expense', category: 'Giáo dục', member: 'Con', kind: 'fixed', id: genId(), image: null, date: new Date(prevM + '-05').toISOString() }
@@ -1859,22 +2141,39 @@ function loadSampleData() {
     { id: 'h2', member: 'Con', type: 'Tiêm chủng', title: 'Tiêm vaccine cúm mùa', date: new Date(thisM + '-05').toISOString().slice(0, 10), cost: 350000, note: 'Tiêm tại trạm y tế.', images: [] },
     { id: 'h3', member: 'Mẹ', type: 'Uống thuốc', title: 'Đơn thuốc bổ sung sắt', date: new Date(thisM + '-12').toISOString().slice(0, 10), cost: 180000, note: '1 viên/ngày.', images: [] }
   ];
+  state.archives = [
+    { month: prevPrevM, inc: 35000000, exp: 18000000, balance: 17000000, count: 12, mode: 'expense', archivedAt: new Date(prevPrevM + '-28').toISOString() }
+  ];
+  state.accumulatedSavings = 17000000;
+  state.transfers = [
+    { id: genId(), from: 'pot_cash', to: 'pot_edu', amount: 2000000, note: 'Trích lương cho quỹ học phí', date: new Date(thisM + '-16').toISOString() },
+    { id: genId(), from: 'pot_accum', to: 'pot_trip', amount: 1000000, note: 'Trích quỹ du lịch', date: new Date(prevM + '-20').toISOString() }
+  ];
+
   state.healthLogs.forEach(syncHealthTx);
   saveAll(); refreshAll(); toast('Đã tạo dữ liệu mẫu', 'success');
 }
 function clearAll() {
   if (!confirm('XÓA TOÀN BỘ dữ liệu? Không thể hoàn tác!')) return;
   if (!confirm('Bạn THỰC SỰ chắc chắn?')) return;
-  state.transactions = []; state.goals = []; state.healthLogs = []; state.plans = {};
+  state.transactions = []; state.goals = []; state.healthLogs = [];
+  state.plans = {}; state.archives = []; state.accumulatedSavings = 0;
+  state.pots = [
+    { id: 'pot_accum', name: 'Quỹ tích lũy', icon: '💰', fixed: true, role: 'accum' },
+    { id: 'pot_cash', name: 'Tiền mặt tháng này', icon: '💵', fixed: true, role: 'cash' }
+  ];
+  state.transfers = [];
   saveAll(); refreshAll(); toast('Đã xóa toàn bộ');
 }
 
 /* ===== INIT ===== */
 populateSelects();
-toggleExpenseKind();
+toggleKindFields();
 renderDashboard();
 renderCharts();
+renderPots();
 renderPlan();
+renderReport();
 </script>
 </body>
 </html>
